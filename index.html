@@ -392,8 +392,56 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
 @media(max-width:700px){.rush-hud{gap:8px}.rush-stat{min-width:58px}.rush-stat b{font-size:22px}.rush-hearts{font-size:20px}.rush-engine-wrap{min-height:260px}.rush-side{padding:20px}.rush-side .rush-rule-list{grid-template-columns:1fr}.rush-actions .btn.big{width:100%;font-size:19px}.rush-order-banner{padding:11px 13px}}
 @media(max-width:420px){.rush-customer-avatar{width:48px;height:48px;font-size:30px}.rush-customer-copy b{font-size:16px}.rush-customer-copy span{font-size:11px}.rush-next-customer b{width:36px;height:36px}.rush-order-banner p{font-size:13px}.rush-result-grid b{font-size:22px}}
 
+
+/* ===== Premium Cartoon 2D asset integration ===== */
+.logo{object-fit:contain;filter:drop-shadow(0 3px 3px rgba(0,0,0,.16))}
+.hero-pizza-img{width:190px;height:190px;object-fit:contain;filter:drop-shadow(0 18px 18px rgba(116,65,26,.22));transform:rotate(-10deg);animation:heroFloat 4s ease-in-out infinite}
+.hero-mascot{position:absolute;width:154px;height:178px;object-fit:contain;right:-18px;bottom:-20px;filter:drop-shadow(0 9px 10px rgba(54,42,27,.16));animation:mascotBob 4.2s ease-in-out infinite}
+@keyframes mascotBob{0%,100%{transform:translateY(0) rotate(1deg)}50%{transform:translateY(-7px) rotate(-2deg)}}
+.mode-icon img{width:48px;height:48px;object-fit:contain;display:block;filter:drop-shadow(0 2px 2px rgba(0,0,0,.12))}
+.mode-icon{background:transparent;padding:0}
+.panel{position:relative}
+.panel-mascot{position:absolute;right:12px;bottom:10px;width:72px;height:88px;object-fit:contain;pointer-events:none;filter:drop-shadow(0 4px 5px rgba(65,49,29,.12));opacity:.96}
+.learn-panel .panel-mascot{width:82px;height:98px;right:12px;bottom:10px}
+.cut-panel .panel-mascot{width:64px;height:78px;right:10px;bottom:10px}
+.drag-panel .panel-mascot{width:68px;height:84px;right:10px;bottom:10px}
+.learn-panel .actions,.cut-panel .actions{padding-right:68px}
+.drag-panel .panel-mascot{top:8px;bottom:auto;width:64px;height:78px}
+.drag-panel h2,.drag-panel>.lead{padding-right:70px}
+.rush-side{padding-top:88px}
+.rush-mascot{position:absolute;top:10px;right:18px;width:92px;height:92px;object-fit:contain;filter:drop-shadow(0 4px 5px rgba(65,49,29,.12))}
+.rush-customer-avatar{overflow:hidden;padding:4px}
+.rush-customer-avatar img{width:100%;height:100%;object-fit:contain;display:block}
+.rush-next-customer img{width:100%;height:100%;object-fit:contain;display:block}
+.rush-queue-avatars span{overflow:hidden;padding:2px}
+.rush-queue-avatars img{width:100%;height:100%;object-fit:contain;display:block}
+.board-title{display:flex;align-items:center;gap:10px}
+.board-title img{width:42px;height:42px;object-fit:contain}
+.pod img.pod-medal{width:78px;height:78px;object-fit:contain;filter:drop-shadow(0 5px 4px rgba(55,40,20,.14))}
+.pod.p1 img.pod-medal{width:104px;height:104px}
+.achievement-chip{min-height:42px}
+.achievement-chip img{width:30px;height:30px;object-fit:contain;flex:none}
+.achievement-chip span{display:none}
+.level-bubble{background:var(--gold) url('assets/ui/level-medallion.png') center/cover no-repeat;color:#4D3510;box-shadow:none}
+.ticket{border-color:#D9C9B2}
+@media(max-width:860px){
+ .hero-art{width:160px;height:190px;flex:0 0 160px}
+ .hero-pizza-img{width:145px;height:145px}
+ .hero-mascot{width:118px;height:142px;right:-12px;bottom:-15px}
+ .rush-side{padding-top:82px}
+ .rush-mascot{width:80px;height:80px}
+}
+@media(max-width:560px){
+ .home-hero{padding:24px 20px}
+ .hero-art{width:110px;height:155px;flex:0 0 110px}
+ .hero-pizza-img{width:112px;height:112px}
+ .hero-mascot{width:92px;height:112px;right:-12px;bottom:-9px}
+ .panel-mascot{width:56px;height:68px;opacity:.82}
+ .learn-panel .actions,.cut-panel .actions{padding-right:54px}
+ .board-title img{width:34px;height:34px}
+}
+
 </style>
-  <link rel="stylesheet" href="assets/css/premium-cartoon-2d.css">
 </head>
  <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -401,9 +449,7 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
   </svg>
   <header class="top">
    <div class="brand">
-    <svg viewBox="-20 -20 40 40" class="logo">
-     <path d="M0 -17 L15 9 A17 17 0 0 1 -15 9 Z" transform="rotate(180)" fill="#F6B93B" stroke="#C9822D" stroke-width="3" stroke-linejoin="round" /><circle cx="-4" cy="4" r="3.4" fill="#C4301F" /><circle cx="5" cy="1" r="3" fill="#C4301F" /><circle cx="0" cy="10" r="2.6" fill="#C4301F" />
-    </svg>
+    <img class="logo" src="assets/icons/cut-pizza.png" alt="" width="46" height="46">
     <div>
      <h1>Pizza Pecahan</h1>
      <p>Belajar bilangan pecahan sambil mengiris pizza</p>
@@ -442,7 +488,7 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
         </label>
         <button class="btn big" type="button" data-open-mode="learn">Mulai belajar <span aria-hidden="true">→</span></button>
        </div>
-       <div class="hero-art" aria-hidden="true"><span class="hero-spark s1">✨</span><span class="hero-spark s2">⭐</span><span class="hero-spark s3">🍃</span><div class="hero-pizza">🍕</div><img class="hero-mascot" src="assets/images/panda-chef.svg" alt="Panda koki Pizza Pecahan"></div>
+       <div class="hero-art" aria-hidden="true"><span class="hero-spark s1">✨</span><span class="hero-spark s2">⭐</span><span class="hero-spark s3">🍃</span><img class="hero-pizza-img" src="assets/pizza/pizza-whole.png" alt="Pizza utuh ilustrasi"><img class="hero-mascot" src="assets/mascot/panda-wave.png" alt="Panda koki Pizza Pecahan"></div>
       </div>
       <aside class="home-side">
        <div class="progress-card">
@@ -460,10 +506,10 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
      <section class="home-section">
       <div class="home-section-head"><div><h2>Pilih aktivitasmu</h2><p>Setiap permainan melatih kemampuan pecahan yang berbeda.</p></div></div>
       <div class="mode-cards">
-       <button class="mode-card" type="button" data-open-mode="learn" style="--accent:#2F7A4C;--accent-soft:#E5F1E7"><span class="mode-icon">📚</span><h3>Belajar Pecahan</h3><p>Kenali pembilang, penyebut, dan bagian dari satu pizza utuh.</p><span class="mode-link">PELAJARI MATERI →</span></button>
-       <button class="mode-card" type="button" data-open-mode="cut" style="--accent:#D9432F;--accent-soft:#FCE9E4"><span class="mode-icon">🔪</span><h3>Iris Pizza</h3><p>Uji ketepatanmu membagi pizza menjadi bagian yang sama besar.</p><span class="mode-link">MAIN ARCADE →</span></button>
-       <button class="mode-card" type="button" data-open-mode="drag" style="--accent:#B47A20;--accent-soft:#FFF1D2"><span class="mode-icon">🧩</span><h3>Susun Pesanan</h3><p>Gabungkan potongan pecahan untuk memenuhi pesanan pelanggan.</p><span class="mode-link">SUSUN PESANAN →</span></button>
-       <button class="mode-card rush-mode-card" type="button" data-open-mode="rush" style="--accent:#C05A32;--accent-soft:#FCE8D9"><span class="mode-icon">⚡</span><h3>Pizza Rush</h3><p>Layani pelanggan, pilih potongan yang tepat, dan bangun combo sebanyak mungkin.</p><span class="mode-link">MULAI TANTANGAN →</span></button>
+       <button class="mode-card" type="button" data-open-mode="learn" style="--accent:#2F7A4C;--accent-soft:#E5F1E7"><span class="mode-icon"><img src="assets/icons/learn-book.png" alt=""></span><h3>Belajar Pecahan</h3><p>Kenali pembilang, penyebut, dan bagian dari satu pizza utuh.</p><span class="mode-link">PELAJARI MATERI →</span></button>
+       <button class="mode-card" type="button" data-open-mode="cut" style="--accent:#D9432F;--accent-soft:#FCE9E4"><span class="mode-icon"><img src="assets/icons/cut-pizza.png" alt=""></span><h3>Iris Pizza</h3><p>Uji ketepatanmu membagi pizza menjadi bagian yang sama besar.</p><span class="mode-link">MAIN ARCADE →</span></button>
+       <button class="mode-card" type="button" data-open-mode="drag" style="--accent:#B47A20;--accent-soft:#FFF1D2"><span class="mode-icon"><img src="assets/icons/puzzle-order.png" alt=""></span><h3>Susun Pesanan</h3><p>Gabungkan potongan pecahan untuk memenuhi pesanan pelanggan.</p><span class="mode-link">SUSUN PESANAN →</span></button>
+       <button class="mode-card rush-mode-card" type="button" data-open-mode="rush" style="--accent:#C05A32;--accent-soft:#FCE8D9"><span class="mode-icon"><img src="assets/icons/rush-mode.png" alt=""></span><h3>Pizza Rush</h3><p>Layani pelanggan, pilih potongan yang tepat, dan bangun combo sebanyak mungkin.</p><span class="mode-link">MULAI TANTANGAN →</span></button>
       </div>
      </section>
      <section class="home-section home-bottom">
@@ -487,7 +533,8 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
      <svg id="learnSvg" class="pizzaSvg" viewBox="-185 -185 370 370"></svg>
      <p class="hint">Ketuk potongan pizza untuk mengambilnya</p>
     </div>
-    <div class="panel card">
+    <div class="panel card learn-panel">
+     <img class="panel-mascot" src="assets/mascot/panda-teaching.png" alt="Panda koki sedang mengajar">
      <h2>Apa itu pecahan?</h2>
      <p class="lead">Pecahan menunjukkan <b>bagian dari satu benda utuh</b> yang dibagi menjadi bagian-bagian <b>sama besar</b>.</p>
      <div class="label-sm">Bagi pizza menjadi berapa potong?</div>
@@ -575,7 +622,8 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
       </div>
      </div>
     </div>
-    <div class="panel card">
+    <div class="panel card cut-panel">
+     <img class="panel-mascot" src="assets/mascot/panda-thinking.png" alt="Panda koki sedang berpikir">
      <div class="ticket">
       <div class="ticketHead">Pesanan</div>
       <div class="ticketBody">
@@ -616,7 +664,8 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
      <div id="sumLine" class="sumLine">Piring masih kosong</div>
      <p class="hint">Ketuk potongan di piring untuk mengambilnya kembali</p>
     </div>
-    <div class="panel card">
+    <div class="panel card drag-panel">
+     <img class="panel-mascot" src="assets/mascot/panda-neutral.png" alt="Panda koki siap membantu">
      <h2>Potongan tersedia</h2>
      <p class="lead small">Seret potongan ke piring (atau ketuk). Gabungkan sampai jumlahnya sama dengan pesanan.</p>
      <div id="tray" class="tray"></div>
@@ -641,9 +690,9 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
        <div class="rush-hearts" id="rushHearts" aria-label="3 nyawa">♥ ♥ ♥</div>
       </div>
       <div class="rush-customer-row">
-       <div class="rush-customer-avatar" id="rushCustomerAvatar">🐱</div>
+       <div class="rush-customer-avatar" id="rushCustomerAvatar"><img src="assets/customers/cat.png" alt="Mimi si Kucing"></div>
        <div class="rush-customer-copy"><b id="rushCustomerName">Mimi si Kucing</b><span id="rushCustomerLine">Aku ingin pizza yang lezat!</span></div>
-       <div class="rush-next-customer"><small>SELANJUTNYA</small><b id="rushNextCustomer">🦊</b></div>
+       <div class="rush-next-customer"><small>SELANJUTNYA</small><b id="rushNextCustomer"><img src="assets/customers/fox.png" alt=""></b></div>
       </div>
       <div class="rush-order-banner">
        <div><span class="rush-kicker">PESANAN AKTIF</span><p id="rushOrderText">Siapkan 1/2 pizza untuk pelanggan!</p></div>
@@ -682,6 +731,7 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
       </div>
      </div>
      <aside class="card rush-side">
+      <img class="rush-mascot" src="assets/mascot/panda-teaching.png" alt="Panda koki memberi tips">
       <span class="eyebrow">ARCADE CHALLENGE</span>
       <h2>Layani pelanggan secepat dan setepat mungkin.</h2>
       <p class="lead small">Sentuh bagian pizza untuk memilihnya. Jumlah potongan yang dipilih harus sama dengan pembilang pada pesanan.</p>
@@ -700,7 +750,7 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
     <div class="card boardCard">
      <div class="boardHead">
       <div>
-       <h2>Papan Skor Koki Pecahan</h2>
+       <h2 class="board-title"><img src="assets/icons/trophy.png" alt="">Papan Skor Koki Pecahan</h2>
        <p class="lead small" id="boardSub">Skor tersimpan untuk semua murid yang memainkan game ini.</p>
       </div>
       <div class="filters">
@@ -1134,10 +1184,8 @@ document.querySelectorAll('#segMode button').forEach(b=>b.onclick=()=>{board.mod
 document.querySelectorAll('#segDiff button').forEach(b=>b.onclick=()=>{board.diff=b.dataset.v;syncSeg();renderBoard();});
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function medalSvg(rank){
-  const col=['#E9B949','#C8CDD2','#C98A4B'][rank-1];
-  return `<svg viewBox="-60 -60 120 120"><circle r="56" fill="${col}"/><circle r="47" fill="#E8A651"/><circle r="40" fill="#C9341F"/><circle r="37" fill="#F4C14A"/>
-  <circle cx="-14" cy="-12" r="8" fill="#C2321F"/><circle cx="15" cy="-6" r="7" fill="#C2321F"/><circle cx="-4" cy="16" r="7" fill="#C2321F"/><circle cx="18" cy="18" r="5" fill="#C2321F"/>
-  <text y="-28" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="0"></text></svg>`;
+  const art={1:'assets/rewards/star-gold.png',2:'assets/rewards/star-silver.png',3:'assets/rewards/star-bronze.png'};
+  return `<img class="pod-medal" src="${art[rank]}" alt="Peringkat ${rank}">`;
 }
 function renderBoard(){
   syncSeg();
@@ -1224,7 +1272,16 @@ function renderHome(){
   if(player.daily.date!==todayKey())player.daily={date:todayKey(),count:0,bonusClaimed:false};
   $('#dailyFill').style.width=`${player.daily.count/2*100}%`;
   $('#dailyText').textContent=`${player.daily.count} dari 2 pesanan selesai${player.daily.bonusClaimed?' · bonus diterima':''}`;
-  $('#achievementList').innerHTML=ACHIEVEMENTS.map(a=>`<div class="achievement-chip ${player.achievements.includes(a.id)?'unlocked':''}" title="${a.desc}"><span>${a.icon}</span>${a.name}</div>`).join('');
+  const achievementArt={
+    'first-cut':'assets/rewards/badge-pizza.png',
+    'first-drag':'assets/rewards/badge-fraction.png',
+    'five-games':'assets/rewards/star-gold.png',
+    'perfect':'assets/rewards/badge-success.png',
+    'level-five':'assets/rewards/laurel-wreath.png',
+    'first-rush':'assets/rewards/badge-speed.png',
+    'combo-five':'assets/rewards/trophy.png'
+  };
+  $('#achievementList').innerHTML=ACHIEVEMENTS.map(a=>`<div class="achievement-chip ${player.achievements.includes(a.id)?'unlocked':''}" title="${a.desc}"><img src="${achievementArt[a.id]}" alt="">${a.name}</div>`).join('');
   document.querySelectorAll('.avatar-option').forEach(b=>b.classList.toggle('selected',b.dataset.avatar===player.avatar));
 }
 function saveHomeNickname(){
@@ -1251,12 +1308,12 @@ const RUSH={
   running:false,paused:false,finished:false,locked:false,saved:false,
   timerId:null,game:null,scene:null,engineReady:false,engine:'',name:'Koki',
   customers:[
-    {emoji:'🐱',name:'Mimi si Kucing',line:'Aku ingin pizza yang lezat!'},
-    {emoji:'🦊',name:'Foxy si Rubah',line:'Buatkan pesanan spesial untukku!'},
-    {emoji:'🐼',name:'Panda Piko',line:'Aku lapar sekali. Cepat, ya!'},
-    {emoji:'🐸',name:'Froggy',line:'Aku suka pizza dengan potongan pas!'},
-    {emoji:'🐻',name:'Bubu si Beruang',line:'Pesanan besar untuk perut besar!'},
-    {emoji:'🐰',name:'Luna si Kelinci',line:'Tolong siapkan pizza favoritku!'}
+    {emoji:'🐱',asset:'assets/customers/cat.png',name:'Mimi si Kucing',line:'Aku ingin pizza yang lezat!'},
+    {emoji:'🦊',asset:'assets/customers/fox.png',name:'Foxy si Rubah',line:'Buatkan pesanan spesial untukku!'},
+    {emoji:'🐼',asset:'assets/mascot/panda-neutral.png',name:'Panda Piko',line:'Aku lapar sekali. Cepat, ya!'},
+    {emoji:'🐸',asset:'assets/customers/frog.png',name:'Froggy',line:'Aku suka pizza dengan potongan pas!'},
+    {emoji:'🐻',asset:'assets/customers/bear.png',name:'Bubu si Beruang',line:'Pesanan besar untuk perut besar!'},
+    {emoji:'🐰',asset:'assets/customers/rabbit.png',name:'Luna si Kelinci',line:'Tolong siapkan pizza favoritku!'}
   ]
 };
 function rushPickCustomer(except){const pool=RUSH.customers.filter(c=>c!==except);return pool[Math.floor(Math.random()*pool.length)];}
@@ -1278,12 +1335,13 @@ function rushUpdateHUD(){
 }
 function rushUpdateCustomer(){
   if(!RUSH.customer)return;
-  $('#rushCustomerAvatar').textContent=RUSH.customer.emoji;
+  $('#rushCustomerAvatar').innerHTML=`<img src="${RUSH.customer.asset}" alt="${RUSH.customer.name}">`;
   $('#rushCustomerName').textContent=RUSH.customer.name;
   $('#rushCustomerLine').textContent=RUSH.customer.line;
-  $('#rushNextCustomer').textContent=RUSH.nextCustomer?RUSH.nextCustomer.emoji:'🦊';
+  const next=RUSH.nextCustomer||RUSH.customers[1];
+  $('#rushNextCustomer').innerHTML=`<img src="${next.asset}" alt="Pelanggan berikutnya">`;
   const queue=[RUSH.nextCustomer,rushPickCustomer(RUSH.customer),rushPickCustomer(RUSH.nextCustomer)].filter(Boolean);
-  $('#rushQueueAvatars').innerHTML=queue.map(c=>`<span aria-label="Pelanggan berikutnya">${c.emoji}</span>`).join('');
+  $('#rushQueueAvatars').innerHTML=queue.map(c=>`<span aria-label="Pelanggan berikutnya"><img src="${c.asset}" alt=""></span>`).join('');
 }
 function rushNewOrder(){
   const early=[2,3,4],later=[2,3,4,6,8];
