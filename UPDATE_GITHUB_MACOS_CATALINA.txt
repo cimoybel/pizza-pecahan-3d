@@ -1,24 +1,23 @@
-PIZZA PECAHAN 3D — UPDATE KE GITHUB (macOS Catalina 10.15)
+PIZZA PECAHAN — UPDATE KE PREMIUM CARTOON 2D
 
-PENTING: Jangan hapus folder .git di repository lokal. Folder itu menyimpan koneksi ke GitHub.
-
-1) Download ZIP pembaruan ini dan ekstrak. Hasil ekstrak seharusnya menjadi:
-   /Users/alvin/Downloads/pizza-pecahan-3d-visual-overhaul-v2/
-
-2) Buka Terminal, lalu jalankan perintah berikut satu per satu:
+1. Download Pizza_Pecahan_Premium_Cartoon_2D.zip.
+2. Klik dua kali ZIP di Finder > Downloads. Pastikan folder hasil ekstrak bernama: pizza-pecahan-premium-2d
+3. Buka Terminal. Jalankan perintah berikut satu per satu.
 
 cd "/Users/alvin/Downloads/pizza-pecahan-3d 2"
-rsync -av --exclude='.git' "/Users/alvin/Downloads/pizza-pecahan-3d-visual-overhaul-v2/" ./
-git status
+rsync -av --exclude='.git' "/Users/alvin/Downloads/pizza-pecahan-premium-2d/" ./
+rm -f src/three-world.js src/clay.css
 git add -A
-git commit -m "Visual overhaul V2: clearer pizza cuts and polished UI"
+git commit -m "Redesign Pizza Pecahan as Premium Cartoon 2D"
 git push
 
-3) Buka repository GitHub > Actions. Tunggu workflow "Deploy static game to GitHub Pages" selesai dengan tanda centang hijau.
+4. Buka GitHub Actions: https://github.com/cimoybel/pizza-pecahan-3d/actions
+5. Tunggu workflow sampai centang hijau.
+6. Tes website: https://cimoybel.github.io/pizza-pecahan-3d/
 
-4) Buka ulang website game:
-   https://cimoybel.github.io/pizza-pecahan-3d/
-
-Jika Terminal mengatakan "nothing to commit", berarti file yang disalin sama dengan versi lokal atau proses salin belum mengubah file. Periksa kembali perintah rsync dan folder sumber.
-
-Jika git push meminta login, gunakan username GitHub dan Personal Access Token yang memiliki izin Contents: Read and write serta Workflows: Read and write. Jangan pernah membagikan token kepada siapa pun.
+PENTING:
+- Jangan hapus folder .git.
+- Jangan buat repository baru.
+- Tidak perlu membuat token baru jika git push masih bisa autentikasi.
+- Perintah rm di atas hanya menghapus dua file engine/style 3D lama yang tidak lagi digunakan.
+- Source asli V2.1 disimpan di original/Pizza_Pecahan_V2_1_Canva_Code.html.

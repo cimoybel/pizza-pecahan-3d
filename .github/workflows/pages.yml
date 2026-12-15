@@ -1,4 +1,4 @@
-name: Deploy static game to GitHub Pages
+name: Deploy Pizza Pecahan 2D to GitHub Pages
 
 on:
   push:

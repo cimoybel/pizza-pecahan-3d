@@ -1,128 +1,57 @@
-# Pizza Pecahan 3D — Premium Clay Visual Overhaul V2
+# Pizza Pecahan — Premium Cartoon 2D
 
-Upgrade visual 3D untuk **Pizza Pecahan V2.1**. Proyek ini mempertahankan HTML/CSS/JavaScript gameplay asli sebagai sumber kebenaran, lalu menambahkan dunia visual clay matte menggunakan Three.js.
+Game edukasi pecahan berbasis source asli Pizza Pecahan V2.1. Versi ini mengganti lapisan visual menjadi Premium Cartoon 2D dan menghapus ketergantungan Three.js, WebGL, serta Phaser.
 
 ## Fitur yang dipertahankan
 
-- Beranda dan profil pemain
-- Mode Belajar pecahan
-- Mode Iris Pizza (level, kesulitan, timer, nyawa, jeda, skor)
-- Mode Susun Pesanan (pecahan senilai, tray, cek pesanan)
-- Pizza Rush (timer, combo, nyawa, antrean pelanggan, skor)
-- XP, level, achievement, dan papan skor
-- Audio dan efek umpan balik
+- Beranda dan navigasi enam menu
+- Belajar Pecahan (pilihan penyebut, interaksi potongan, penjelasan pecahan)
+- Iris Pizza (level, kesulitan, timer, nyawa, pause, skor)
+- Susun Pesanan (drag/tap potongan, validasi, penjelasan)
+- Pizza Rush (waktu, skor, combo, nyawa, pelanggan, jeda, simpan skor)
+- Profil pemain, avatar, XP, level, tantangan harian, achievement
+- Papan skor dan audio Web Audio API
 
-## Visual Overhaul V2
+## Teknologi
 
-Pembaruan visual ini menargetkan masalah keterbacaan pizza dan kepadatan antarmuka pada versi sebelumnya:
+- HTML + CSS + JavaScript
+- SVG untuk semua ilustrasi pizza dan interaksi potongan
+- localStorage sebagai penyimpanan fallback untuk GitHub Pages
+- GitHub Actions + GitHub Pages untuk hosting statis
 
-- Garis pembagi pizza memakai geometri tabung 3D (bukan `LineDashedMaterial` yang sering tampak setipis 1 piksel di WebGL).
-- Setiap garis memiliki groove cokelat kontras dan highlight krem agar pembagian 2–12 bagian mudah dikenali.
-- Topping diturunkan mendekati permukaan keju agar tidak terlihat melayang.
-- Kamera dinaikkan sedikit untuk memperjelas bentuk irisan dari tampilan desktop maupun layar sempit.
-- Pencahayaan dan exposure dikurangi agar warna keju, saus, kerak, dan topping tidak terlalu pucat.
-- UI dirapikan: latar lebih tenang, kartu konsisten, tombol lebih jelas, area 3D lebih luas, dan breakpoint embed/mobile diperbaiki.
-
-## Upgrade visual 3D
-
-- Pizza, piring, topping, crust, pisau, dan potongan berbasis geometri Three.js
-- Karakter panda koki dan pelanggan hewan 3D (kucing, rubah, katak, beruang, kelinci) berbasis geometri procedural
-- Dapur mini pastel, meja, rak, lampu, dan dekorasi
-- Miniature kitchen lengkap dengan island/meja, lantai, rak, dekorasi, lampu, dan pot tanaman
-- Material matte dengan roughness tinggi, soft lighting, dan shadow
-- Interaksi 3D dengan pointer/touch; aturan permainan tetap diproses oleh logic V2.1
-- Fallback ke visual SVG asli jika WebGL atau CDN Three.js tidak tersedia
+Tidak membutuhkan npm, build step, Three.js, WebGL, atau Phaser.
 
 ## Menjalankan secara lokal
 
-Jangan membuka `index.html` langsung melalui `file://`, karena browser membatasi ES modules. Jalankan server lokal dari folder proyek:
+Buka `index.html` langsung di browser modern, atau jalankan server statis sederhana:
 
 ```bash
-python -m http.server 8000
+python3 -m http.server 8000
 ```
 
-Kemudian buka `http://localhost:8000`.
+Lalu buka `http://localhost:8000`.
 
-Three.js dimuat dari jsDelivr CDN (`three@0.170.0`), sehingga koneksi internet diperlukan untuk visual 3D. Jika CDN/WebGL tidak tersedia, game akan kembali ke visual SVG V2.1.
+## Update repository GitHub yang sudah ada
 
-## Memperbarui repository GitHub yang sudah ada (macOS Catalina)
-
-Setelah menerima ZIP pembaruan, ekstrak ke Downloads. Salin isi folder hasil ekstrak ke folder repository lokal yang sudah terhubung ke GitHub (jangan hapus folder `.git`). Cara yang aman lewat Terminal:
-
-1. Buka Terminal dan masuk ke folder repository lokal Anda. Contoh:
+Ekstrak ZIP ke Downloads. Dari Terminal macOS, masuk ke folder repository lokal yang sudah terhubung ke GitHub, lalu salin isi folder hasil ekstrak ke repository. Contoh jika folder ekstrak bernama `pizza-pecahan-premium-2d`:
 
 ```bash
 cd "/Users/alvin/Downloads/pizza-pecahan-3d 2"
-```
-
-2. Salin file pembaruan ke folder repository. Sesuaikan nama folder sumber jika nama hasil ekstraksi berbeda:
-
-```bash
-rsync -av --exclude='.git' "/Users/alvin/Downloads/pizza-pecahan-3d-visual-overhaul-v2/" ./
-```
-
-3. Periksa perubahan, lalu commit dan push:
-
-```bash
-git status
+rsync -av --exclude='.git' "/Users/alvin/Downloads/pizza-pecahan-premium-2d/" ./
+rm -f src/three-world.js src/clay.css
 git add -A
-git commit -m "Visual overhaul V2: clearer pizza cuts and polished UI"
+git commit -m "Redesign Pizza Pecahan as Premium Cartoon 2D"
 git push
 ```
 
-4. Buka tab **Actions** di GitHub. Workflow otomatis berjalan setiap kali ada push ke `main`. Tunggu tanda centang hijau sebelum membuka ulang GitHub Pages.
+Jangan menghapus folder `.git`. Tidak perlu membuat repository baru atau token baru jika autentikasi GitHub yang lama masih aktif. Push ke branch `main` akan menjalankan GitHub Actions secara otomatis.
 
-**Penting:** jangan menghapus folder `.git` di repository lokal. Folder itu menyimpan hubungan dengan repository GitHub sehingga Anda tidak perlu membuat token atau repository baru untuk setiap update.
+## GitHub Pages
 
-## Deploy ke GitHub Pages
+Repository Settings → Pages → Build and deployment → Source: GitHub Actions.
 
-1. Buat repository GitHub baru, misalnya `pizza-pecahan-3d`.
-2. Upload seluruh isi folder proyek ini ke root repository.
-3. Push ke branch `main`.
-4. Buka **Settings → Pages**.
-5. Pada **Build and deployment**, pilih **GitHub Actions**.
-6. Workflow `.github/workflows/pages.yml` akan mempublikasikan file statis.
-7. Setelah deployment selesai, gunakan URL Pages yang diberikan GitHub.
+Alamat project site yang digunakan sebelumnya: `https://cimoybel.github.io/pizza-pecahan-3d/`.
 
-Tidak diperlukan proses bundling atau build karena proyek ini menggunakan HTML statis dan ES module Three.js dari CDN.
+## Catatan penyimpanan skor
 
-## Embed ke Canva Website
-
-1. Pastikan URL GitHub Pages sudah aktif dan dapat dibuka tanpa login.
-2. Di Canva Website, tambahkan elemen **Embed / Sematkan**.
-3. Tempel URL GitHub Pages, misalnya `https://USERNAME.github.io/pizza-pecahan-3d/`.
-4. Atur ukuran frame agar lebar dan tinggi game mencukupi.
-5. Publish Canva Website, lalu uji interaksi di desktop dan smartphone.
-
-Jika Canva menolak URL embed atau membatasi iframe pada jenis halaman tertentu, gunakan URL GitHub Pages sebagai tombol/tautan buka game.
-
-## Penyimpanan dan leaderboard
-
-Profil, progres, dan skor lokal tetap menggunakan `localStorage`, sama seperti fallback V2.1. Karena GitHub Pages adalah hosting statis dan Canva Data SDK tidak disertakan di luar runtime Canva, leaderboard pada deployment GitHub Pages bersifat **lokal pada browser/perangkat tersebut**. Sinkronisasi antarperangkat membutuhkan backend/database terpisah.
-
-## Struktur
-
-```text
-pizza-pecahan-3d/
-├── index.html
-├── README.md
-├── .nojekyll
-├── .github/workflows/pages.yml
-├── src/
-│   ├── clay.css
-│   └── three-world.js
-└── original/
-    └── Pizza_Pecahan_V2_1_Canva_Code.html
-```
-
-## Catatan teknis
-
-- Pembaruan V2 ini hanya mengubah lapisan visual pada `src/three-world.js` dan `src/clay.css`; file gameplay `index.html` dan source asli V2.1 tidak diubah.
-- Untuk update berikutnya, edit file di folder repository lokal, kemudian jalankan `git add -A`, `git commit -m "pesan update"`, dan `git push`. GitHub Actions akan deploy otomatis.
-
-- File asli V2.1 disimpan di `original/` sebagai referensi/backup.
-- `index.html` menghapus runtime editor Canva yang tidak tersedia pada GitHub Pages.
-- `src/three-world.js` hanya mengatur presentasi dan interaksi 3D; sistem skor, pecahan, timer, XP, dan aturan tetap berada pada kode game asli.
-- Target kompatibilitas: browser modern dengan WebGL 1/2 dan JavaScript modules.
-- Rendering otomatis menurunkan pixel ratio dan resolusi shadow pada layar kecil/perangkat dengan jumlah core CPU terbatas.
-- Pemeriksaan statis yang dilakukan: JavaScript syntax check, validasi ID HTML duplikat, dan keberadaan seluruh asset lokal. Runtime WebGL tetap perlu diuji pada browser/perangkat tujuan karena dukungan GPU tidak tersedia di lingkungan build ini.
+Di luar lingkungan Canva, `dataSdk` tidak tersedia sehingga aplikasi memakai localStorage. Profil, XP, achievement, dan papan skor tersimpan di browser/perangkat yang digunakan. Papan skor tidak tersinkron otomatis antarperangkat tanpa backend.

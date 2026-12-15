@@ -1,11 +1,10 @@
 <!doctype html>
 <html lang="id">
- <head>
-<meta charset="utf-8">
+ <head><meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#163F32">
-  <meta name="description" content="Pizza Pecahan 3D — permainan edukasi pecahan dengan dunia clay 3D interaktif.">
-  <title>Pizza Pecahan 3D — Premium Clay Kitchen World</title>
+  <meta name="description" content="Pizza Pecahan — permainan edukasi interaktif untuk belajar konsep pecahan melalui permainan pizza.">
+  <title>Pizza Pecahan — Premium Cartoon 2D</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@500;700;800&amp;display=swap" rel="stylesheet">
   <style>
@@ -394,8 +393,8 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
 @media(max-width:420px){.rush-customer-avatar{width:48px;height:48px;font-size:30px}.rush-customer-copy b{font-size:16px}.rush-customer-copy span{font-size:11px}.rush-next-customer b{width:36px;height:36px}.rush-order-banner p{font-size:13px}.rush-result-grid b{font-size:22px}}
 
 </style>
-  <link rel="stylesheet" href="./src/clay.css">
- </head>
+  <link rel="stylesheet" href="assets/css/premium-cartoon-2d.css">
+</head>
  <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
    <defs id="artDefs"></defs>
@@ -443,7 +442,7 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
         </label>
         <button class="btn big" type="button" data-open-mode="learn">Mulai belajar <span aria-hidden="true">→</span></button>
        </div>
-       <div class="hero-art" aria-hidden="true"><span class="hero-spark s1">✨</span><span class="hero-spark s2">⭐</span><span class="hero-spark s3">🍃</span><div class="hero-pizza">🍕</div></div>
+       <div class="hero-art" aria-hidden="true"><span class="hero-spark s1">✨</span><span class="hero-spark s2">⭐</span><span class="hero-spark s3">🍃</span><div class="hero-pizza">🍕</div><img class="hero-mascot" src="assets/images/panda-chef.svg" alt="Panda koki Pizza Pecahan"></div>
       </div>
       <aside class="home-side">
        <div class="progress-card">
@@ -480,7 +479,7 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
        <div class="achievement-list" id="achievementList"></div>
       </div>
      </section>
-     <p class="home-note">Progres lokal tersimpan di perangkat ini. Papan skor kelas mengikuti ketersediaan Canva Data SDK.</p>
+     <p class="home-note">Progres dan papan skor tersimpan di browser/perangkat ini saat dimainkan melalui GitHub Pages.</p>
     </section>
     <!-- BELAJAR -->
    <section class="mode" id="mode-learn">
@@ -791,7 +790,7 @@ function sliceGroup(parent,a0,a1,opts={}){
   el('use',{href:'#pizzaArt','clip-path':`url(#${id})`},g);
   if(opts.burn) el('use',{href:'#burn'+opts.burn,'clip-path':`url(#${id})`},g);
   if(opts.dim) el('path',{d:sector(a0,a1,R),fill:'#FFFBF4',opacity:opts.dim},g);
-  if(a1-a0<359.9) el('path',{d:sector(a0,a1,R),fill:'none',stroke:opts.stroke||'#8A5523','stroke-width':opts.sw||2.5,'stroke-linejoin':'round'},g);
+  if(a1-a0<359.9) el('path',{d:sector(a0,a1,R),fill:'none',stroke:opts.stroke||'#8A5523','stroke-width':opts.sw||4.5,'stroke-linejoin':'round'},g);
   return g;
 }
 function plate(svg,r=172){el('circle',{r:r+4,fill:'#E4DACB',cy:5},svg);el('circle',{r,fill:'#FFFFFF',stroke:'#E9DFD0','stroke-width':2},svg);el('circle',{r:r-14,fill:'none',stroke:'#F1EADF','stroke-width':2},svg);}
@@ -845,7 +844,7 @@ function renderLearn(){
   const svg=$('#learnSvg');svg.innerHTML='';plate(svg);
   const n=L.n,step=360/n;
   for(let i=0;i<n;i++){const t=L.taken.has(i);const mid=(i+.5)*step;const [dx,dy]=t?pt(mid,16):[0,0];
-    const g=sliceGroup(svg,i*step,(i+1)*step,{cls:'slice',dx,dy,dim:t||L.taken.size===0?0:.38,stroke:t?'#D93A27':'#8A5523',sw:t?5:2.5});
+    const g=sliceGroup(svg,i*step,(i+1)*step,{cls:'slice',dx,dy,dim:t||L.taken.size===0?0:.38,stroke:t?'#D93A27':'#8A5523',sw:t?6:4.5});
     g.onclick=()=>{t?L.taken.delete(i):L.taken.add(i);sfx.pop();renderLearn();};}
   // bring taken to front
   [...svg.querySelectorAll('g.slice')].forEach(g=>{if(g.querySelector('path[stroke="#D93A27"]'))svg.appendChild(g);});
@@ -901,7 +900,9 @@ function renderCut(){
     if(C.phase==='idle') return;
     const gg=el('g',{},svg);cutLayers.guides=[];
     for(let i=0;i<C.n;i++){const [x,y]=pt(guideAngle(i),R+12);const done=C.cuts.has(i);
-      const l=el('line',{x1:0,y1:0,x2:x,y2:y,stroke:done?'#6E3F15':'#FFFFFF','stroke-width':done?4:3.5,'stroke-dasharray':done?'none':'9 7','stroke-linecap':'round'},gg);
+      // A wide warm outline keeps the cut guide readable over every topping and cheese tone.
+      el('line',{x1:0,y1:0,x2:x,y2:y,stroke:'#FFF8E9','stroke-width':11,'stroke-linecap':'round'},gg);
+      const l=el('line',{x1:0,y1:0,x2:x,y2:y,stroke:done?'#A84F32':'#315D48','stroke-width':done?6:5.5,'stroke-dasharray':done?'none':'12 8','stroke-linecap':'round'},gg);
       cutLayers.guides.push(l);}
     if(C.phase==='over'){cutLayers.knife=null;return;}
     const k=el('g',{},svg);cutLayers.knife=k;
@@ -914,7 +915,7 @@ function renderCut(){
   }else{
     cutLayers.knife=null;const step=360/C.n;
     for(let i=0;i<C.n;i++){const a0=guideAngle(i),mid=a0+step/2,s=C.sel.has(i);const [dx,dy]=pt(mid,s?20:5);
-      const g=sliceGroup(svg,a0,a0+step,{cls:'slice',dx,dy,burn:b,stroke:s?'#D93A27':'#8A5523',sw:s?5:2.5,dim:C.phase==='done'&&!s?.45:0});
+      const g=sliceGroup(svg,a0,a0+step,{cls:'slice',dx,dy,burn:b,stroke:s?'#D93A27':'#8A5523',sw:s?6:4.5,dim:C.phase==='done'&&!s?.45:0});
       if(C.phase==='take') g.onclick=()=>{s?C.sel.delete(i):C.sel.add(i);sfx.pop();progUI();$('#serveBtn').disabled=C.sel.size===0;renderCut();};
       if(s) g.dataset.front=1;}
     svg.querySelectorAll('g[data-front]').forEach(g=>svg.appendChild(g));
@@ -924,7 +925,7 @@ function angDiff(a,b){let d=((a-b)%360+360)%360;return d>180?360-d:d;}
 function updateKnife(){
   if(!cutLayers.knife) return;
   cutLayers.knife.setAttribute('transform',`rotate(${C.angle})`);
-  cutLayers.guides.forEach((l,i)=>{if(C.cuts.has(i))return;const near=angDiff(C.angle,guideAngle(i))<=C.tol;l.setAttribute('stroke',near?'#FFE07A':'#FFFFFF');l.setAttribute('stroke-width',near?6:3.5);});
+  cutLayers.guides.forEach((l,i)=>{if(C.cuts.has(i))return;const near=angDiff(C.angle,guideAngle(i))<=C.tol;l.setAttribute('stroke',near?'#E8A92F':'#315D48');l.setAttribute('stroke-width',near?8:5.5);});
 }
 function loop(t){const dt=Math.min(.05,(t-(C.last||t))/1000);C.last=t;
   if(mode==='cut'){
@@ -1310,85 +1311,22 @@ function rushDrawFallback(){
   for(let i=0;i<RUSH.denominator;i++){
     const selected=RUSH.selected.has(i);
     const mid=(i+.5)*step;const [dx,dy]=selected?pt(mid,10):[0,0];
-    const g=sliceGroup(svg,i*step,(i+1)*step,{cls:'slice',dx,dy,stroke:selected?'#2F7A4C':'#8A5523',sw:selected?5:2.5});
+    const g=sliceGroup(svg,i*step,(i+1)*step,{cls:'slice',dx,dy,stroke:selected?'#276C49':'#76502F',sw:selected?6:4.5});
     if(selected)el('path',{d:sector(i*step,(i+1)*step,R-2),fill:'#65A978',opacity:.34},g);
     g.style.cursor='pointer';g.setAttribute('role','button');g.setAttribute('aria-label',`Potongan ${i+1}${selected?' dipilih':''}`);
     g.addEventListener('click',()=>rushToggleSlice(i));
   }
 }
 function rushDrawPizza(){
-  if(RUSH.engine==='phaser'&&RUSH.scene&&RUSH.scene.drawPizza){RUSH.scene.drawPizza();}
-  else if(RUSH.engine==='svg')rushDrawFallback();
+  rushDrawFallback();
 }
 function initRushEngine(){
   if(RUSH.engineReady)return;
-  const fallback=()=>{
-    RUSH.engine='svg';RUSH.engineReady=true;
-    $('#rushGame').hidden=true;$('#rushFallback').hidden=false;
-    $('#rushEngineNote').textContent='Mode kompatibel aktif · renderer SVG native';
-    rushDrawFallback();
-  };
-  if(window.Phaser&&window.Phaser.Game){
-    try{
-      class RushScene extends Phaser.Scene{
-        constructor(){super({key:'PizzaRushScene'});}
-        create(){
-          this.add.rectangle(350,220,700,440,0xF7F0E4).setDepth(-5);
-          this.add.text(350,22,'PIZZA RUSH',{fontFamily:'Fredoka, sans-serif',fontSize:'22px',fontStyle:'bold',color:'#214B37'}).setOrigin(.5);
-          this.add.text(350,49,'KETUK POTONGAN PIZZA UNTUK MEMILIH',{fontFamily:'Nunito, sans-serif',fontSize:'11px',fontStyle:'bold',color:'#748176'}).setOrigin(.5);
-          this.add.ellipse(350,240,370,340,0xE9DDCA,0.45);
-          this.pizzaG=this.add.graphics();
-          this.statusText=this.add.text(350,425,'Pilih potongan sesuai pesanan',{fontFamily:'Nunito, sans-serif',fontSize:'13px',fontStyle:'bold',color:'#355C43'}).setOrigin(.5);
-          this.input.on('pointerdown',pointer=>{
-            if(!RUSH.running||RUSH.paused||RUSH.locked)return;
-            const dx=pointer.worldX-350,dy=pointer.worldY-238;
-            if(Math.hypot(dx,dy)>137)return;
-            const angle=(Math.atan2(dx,-dy)+Math.PI*2)%(Math.PI*2);
-            const index=Math.floor(angle/(Math.PI*2/RUSH.denominator));
-            rushToggleSlice(index);
-          });
-          RUSH.scene=this;this.drawPizza();
-        }
-        drawPizza(){
-          if(!this.pizzaG)return;
-          const g=this.pizzaG,cx=350,cy=238,n=RUSH.denominator,r=132;
-          g.clear();
-          g.fillStyle(0xD8CBB8,0.8);g.fillCircle(cx,cy+10,166);
-          g.fillStyle(0xFFFFFF,1);g.fillCircle(cx,cy,165);
-          g.lineStyle(3,0xE4D9C8,1);g.strokeCircle(cx,cy,165);
-          g.fillStyle(0x9C5729,1);g.fillCircle(cx,cy,151);
-          g.fillStyle(0xE6A548,1);g.fillCircle(cx,cy,144);
-          g.fillStyle(0xF5C75A,1);g.fillCircle(cx,cy,135);
-          for(let i=0;i<n;i++){
-            const start=-Math.PI/2+i*Math.PI*2/n,end=-Math.PI/2+(i+1)*Math.PI*2/n;
-            const pts=[{x:cx,y:cy}];
-            for(let j=0;j<=12;j++){const a=start+(end-start)*j/12;pts.push({x:cx+Math.cos(a)*r,y:cy+Math.sin(a)*r});}
-            g.beginPath();g.moveTo(pts[0].x,pts[0].y);for(let j=1;j<pts.length;j++)g.lineTo(pts[j].x,pts[j].y);g.closePath();
-            if(RUSH.selected.has(i)){g.fillStyle(0x55A36B,0.55);g.fillPath();}
-            g.lineStyle(RUSH.selected.has(i)?4:2, RUSH.selected.has(i)?0x287347:0x9A5D2B,1);g.strokePath();
-          }
-          const toppings=[[ -48,-48],[28,-66],[68,-8],[-68,32],[8,38],[48,72],[-12,-5],[82,42],[-85,-16],[5,-91]];
-          toppings.forEach(([x,y],i)=>{
-            g.fillStyle(0x9F2F22,1);g.fillCircle(cx+x,cy+y,8);
-            g.fillStyle(0xD34A32,1);g.fillCircle(cx+x-2,cy+y-2,3);
-          });
-          g.lineStyle(5,0x9C5729,1);g.strokeCircle(cx,cy,145);
-          if(this.statusText)this.statusText.setText(`${RUSH.selected.size} / ${RUSH.numerator} potong dipilih`);
-        }
-      }
-      RUSH.game=new Phaser.Game({
-        type:Phaser.AUTO,parent:'rushGame',width:700,height:440,
-        backgroundColor:'#F7F0E4',
-        scale:{mode:Phaser.Scale.FIT,autoCenter:Phaser.Scale.CENTER_BOTH,width:700,height:440},
-        render:{antialias:true,roundPixels:true},
-        input:{activePointers:2},
-        scene:[RushScene]
-      });
-      RUSH.engine='phaser';RUSH.engineReady=true;
-      $('#rushGame').hidden=false;$('#rushFallback').hidden=true;
-      $('#rushEngineNote').textContent='Phaser 3.90 aktif · renderer game 2D';
-    }catch(err){console.warn('Phaser gagal diinisialisasi; menggunakan SVG fallback.',err);fallback();}
-  }else fallback();
+  // Pure SVG renderer: lightweight, crisp on retina displays, and iframe-friendly.
+  RUSH.engine='svg';RUSH.engineReady=true;
+  $('#rushGame').hidden=true;$('#rushFallback').hidden=false;
+  $('#rushEngineNote').textContent='Mode 2D aktif · ilustrasi SVG interaktif';
+  rushDrawFallback();
 }
 function rushStart(){
   initRushEngine();
@@ -1471,36 +1409,6 @@ $('#rushSaveBtn').addEventListener('click',async()=>{
   else{b.disabled=false;b.textContent='Simpan skor';$('#rushSaveErr').textContent=r.msg||'Gagal menyimpan skor.';}
 });
 
-
-// Bridge for the Three.js presentation layer. The original game rules remain authoritative.
-window.__pizza3dReadState = () => ({
-  mode,
-  learn: { n:L.n, taken:[...L.taken] },
-  cut: { level:C.level, score:C.score, hearts:C.hearts, n:C.n, take:C.take,
-    cuts:[...C.cuts], sel:[...C.sel], phase:C.phase, angle:C.angle, offset:C.offset,
-    tol:C.tol, burn:burnLv() },
-  drag: { started:D.started, round:D.round, score:D.score, p:D.p, q:D.q,
-    allowed:[...D.allowed], pieces:[...D.pieces], solved:D.solved },
-  rush: { running:RUSH.running, paused:RUSH.paused, locked:RUSH.locked,
-    numerator:RUSH.numerator, denominator:RUSH.denominator, selected:[...RUSH.selected],
-    customer:RUSH.customer?.name || '', customerEmoji:RUSH.customer?.emoji || '🐼' },
-  profile: { name:player.name || 'Koki', avatar:player.avatar || '🧑‍🍳', level:playerLevel(player.xp).level, xp:player.xp || 0 }
-});
-window.__pizza3dAction = (action, value) => {
-  if(action==='learn') { const g=document.querySelectorAll('#learnSvg g.slice')[value]; if(g?.onclick) g.onclick(); }
-  else if(action==='cut') { if(C.phase==='cut') doCut(); }
-  else if(action==='cut-select') { const g=document.querySelectorAll('#cutSvg g.slice')[value]; if(g?.onclick) g.onclick(); }
-  else if(action==='drag-add') addPiece(value);
-  else if(action==='drag-remove') { if(!D.solved && value>=0 && value<D.pieces.length){ D.pieces.splice(value,1); sfx.pop(); renderPlate(); } }
-  else if(action==='rush') rushToggleSlice(value);
-};
-window.__pizza3dSetEngine = () => {
-  if(typeof RUSH!=='undefined') { RUSH.engine='three'; RUSH.engineReady=true; }
-  const game=document.querySelector('#rushGame'); if(game) game.hidden=false;
-  const fallback=document.querySelector('#rushFallback'); if(fallback) fallback.hidden=true;
-};
-
 </script>
- <script type="module" src="./src/three-world.js"></script>
  </body>
 </html>
