@@ -1,0 +1,179 @@
+/* Pizza Pecahan 3D — Premium Clay UI skin */
+:root {
+  --ground: #e8efe5;
+  --ground2: #dce8d9;
+  --paper: #fffaf0;
+  --ink: #263b31;
+  --muted: #718078;
+  --tomato: #d97860;
+  --tomatoD: #bd5c49;
+  --basil: #789b76;
+  --line: #e9dfcf;
+  --clay-shadow: 0 10px 0 rgba(78, 91, 70, .12), 0 18px 34px rgba(53, 72, 54, .10);
+}
+html { scroll-behavior: smooth; }
+body {
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(255,255,255,.9), transparent 34%),
+    radial-gradient(ellipse at 88% 16%, rgba(196,220,190,.55), transparent 32%),
+    linear-gradient(145deg, #e9f0e6 0%, #dce8dc 48%, #f4e8d7 100%);
+  background-attachment: fixed;
+}
+.top {
+  max-width: none;
+  padding: 16px max(22px, calc((100vw - 1280px)/2));
+  background: linear-gradient(115deg, #315b49, #47765b 58%, #5b8064);
+  box-shadow: 0 8px 24px rgba(34, 65, 48, .18);
+}
+main { max-width: 1280px; padding-bottom: 44px; }
+.brand h1 { letter-spacing: -.035em; }
+.card, .progress-card, .achievement-card, .stat-tile, .daily-card {
+  border: 1px solid rgba(255,255,255,.8);
+  box-shadow: var(--clay-shadow);
+  border-radius: 28px;
+}
+.card { background: rgba(255,250,240,.96); }
+.stage.card, .panel.card { overflow: hidden; }
+.panel h2, .stage h2 { color: #345944; }
+.btn {
+  border: 0;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #e58b70, #d97860);
+  box-shadow: 0 5px 0 #b95c49, 0 9px 18px rgba(166,91,67,.18);
+  transition: transform .16s ease, box-shadow .16s ease, filter .16s ease;
+}
+.btn:hover { transform: translateY(-2px); filter: saturate(1.06); box-shadow: 0 7px 0 #b95c49, 0 12px 20px rgba(166,91,67,.2); }
+.btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #b95c49; }
+.btn.ghost { background: #e6eddf; color: #42634b; box-shadow: 0 4px 0 #cbd8c4; }
+.tab { border-radius: 15px; }
+.tab.active { box-shadow: 0 4px 0 rgba(44,83,59,.12); }
+.chip, .diff, .profile-pill, .sound { border-radius: 16px; }
+.home-hero { background: linear-gradient(135deg, #fff8e9 0%, #f4ead7 100%); }
+.home-hero h2 { color: #315c46; }
+.home-hero .hero-pizza { filter: drop-shadow(0 12px 9px rgba(102,77,43,.15)); }
+.progress-card, .achievement-card, .daily-card { background: #fffaf0; }
+.stat-tile { background: linear-gradient(145deg, #fffdf7, #f3eadc); }
+.hud > div, .orderPill { border-radius: 16px; }
+.overlay { backdrop-filter: blur(8px); }
+.ovCard { border: 1px solid #fff; border-radius: 28px; box-shadow: 0 18px 50px rgba(39,57,42,.2); }
+input, textarea, select { border-radius: 14px !important; }
+
+/* The SVGs stay mounted but become invisible: the original game logic still uses them. */
+#learnSvg, #cutSvg, #plateSvg, #rushSvg {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+#learnSvg, #cutSvg, #plateSvg {
+  position: absolute !important;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+}
+#tray { position: absolute !important; left: -100000px !important; opacity: 0 !important; pointer-events: none !important; }
+.svgWrap { position: relative; width: 100%; min-height: 370px; align-items: stretch; }
+.three-viewport {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: clamp(320px, 42vw, 470px);
+  min-height: 320px;
+  overflow: hidden;
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at 50% 28%, rgba(255,255,255,.94), rgba(247,239,222,.76) 58%, rgba(226,235,218,.85));
+  box-shadow: inset 0 2px 8px rgba(255,255,255,.8), inset 0 -8px 22px rgba(95,119,88,.08);
+  touch-action: manipulation;
+}
+.three-viewport canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  touch-action: manipulation;
+}
+#learnSvg + .three-viewport { margin: 0 auto; }
+#rushGame {
+  width: 100%;
+  height: clamp(330px, 45vw, 470px);
+  min-height: 330px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 30%, #fffaf0, #e7eddf);
+}
+#rushGame .three-viewport { height: 100%; min-height: 0; border-radius: 24px; }
+#rushGame .three-viewport canvas { width: 100% !important; height: 100% !important; max-width: none; }
+.rush-engine-note { color: #66806a; }
+.hero-art { position: relative; min-height: 230px; overflow: hidden; }
+.hero-art .hero-pizza, .hero-art .hero-spark { opacity: 0 !important; }
+.hero-art .three-viewport {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  min-height: 220px;
+  background: transparent;
+  box-shadow: none;
+}
+#mode-home .home-hero { overflow: hidden; }
+#mode-home .home-hero .hero-copy { position: relative; z-index: 2; }
+#mode-home .home-hero .hero-art { z-index: 1; }
+.three-caption {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  z-index: 2;
+  padding: 7px 11px;
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 999px;
+  background: rgba(255,250,240,.76);
+  color: #54745a;
+  font: 700 11px/1.2 Nunito, sans-serif;
+  letter-spacing: .04em;
+  pointer-events: none;
+  backdrop-filter: blur(8px);
+}
+
+@media (max-width: 820px) {
+  .top { padding: 14px 16px; gap: 12px; }
+  main { padding-left: 14px; padding-right: 14px; }
+  .three-viewport { height: clamp(300px, 78vw, 410px); }
+  #rushGame { height: clamp(310px, 82vw, 420px); }
+  .svgWrap { min-height: 320px; }
+}
+@media (max-width: 560px) {
+  .top { justify-content: center; }
+  .brand { width: 100%; margin-right: 0; justify-content: center; }
+  .tabs { width: 100%; overflow-x: auto; justify-content: flex-start; }
+  .tab { flex: 0 0 auto; padding: 9px 13px; }
+  .three-viewport { height: 310px; min-height: 290px; }
+  #rushGame { height: 320px; min-height: 300px; }
+  .card { padding: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+/* Runtime fallback when the Three.js CDN or WebGL is unavailable. */
+.three-unavailable .three-viewport { display: none !important; }
+.three-unavailable .hero-art .hero-pizza,
+.three-unavailable .hero-art .hero-spark { opacity: 1 !important; }
+.three-unavailable #learnSvg,
+.three-unavailable #cutSvg,
+.three-unavailable #plateSvg,
+.three-unavailable #rushSvg {
+  position: relative !important;
+  inset: auto !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  width: 100% !important;
+  height: auto !important;
+  max-width: 470px !important;
+}
+.three-unavailable #tray {
+  position: relative !important;
+  left: auto !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+.three-unavailable #rushFallback { display: block !important; }
