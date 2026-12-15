@@ -44,15 +44,17 @@
     greenDark: mat('#527d5a'), counter: mat('#b6c9aa'), wall: mat('#e7eee0'),
     wood: mat('#b98258'), white: mat('#fffaf1'), panda: mat('#f5f0e6'),
     black: mat('#343735'), pink: mat('#d99b91'), metal: mat('#b9c5c5', .38),
-    knifeHandle: mat('#d97860'), blue: mat('#a9c9d1'), jar: mat('#e3c9a4')
+    knifeHandle: mat('#d97860'), blue: mat('#a9c9d1'), jar: mat('#e3c9a4'),
+    cutGroove: mat('#784329'), cutHighlight: mat('#fff0c9'), cutDone: mat('#477b4e')
   };
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color('#f2eee3');
   scene.fog = new THREE.Fog('#f2eee3', 16, 34);
+  // A slightly higher three-quarter view keeps the fraction boundaries readable.
   const camera = new THREE.OrthographicCamera(-5, 5, 3.7, -3.7, .1, 80);
-  camera.position.set(0, 9.4, 10.6);
-  camera.lookAt(0, .4, 0);
+  camera.position.set(0, 12.4, 10.2);
+  camera.lookAt(0, .42, 0);
 
   let renderer;
   try {
@@ -65,7 +67,7 @@
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, compactDevice ? 1.25 : 1.65));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.12;
+  renderer.toneMappingExposure = 1.02;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.domElement.setAttribute('aria-label', 'Dunia permainan Pizza Pecahan 3D');
@@ -75,8 +77,8 @@
   renderer.domElement.style.height = '100%';
 
   try {
-  scene.add(new THREE.HemisphereLight('#fff9e9', '#8c9e83', 2.0));
-  const keyLight = new THREE.DirectionalLight('#fff3d9', 3.0);
+  scene.add(new THREE.HemisphereLight('#fff9e9', '#8c9e83', 1.35));
+  const keyLight = new THREE.DirectionalLight('#fff3d9', 2.35);
   keyLight.position.set(-4.5, 10, 6);
   keyLight.castShadow = true;
   keyLight.shadow.mapSize.set(compactDevice ? 512 : 1024, compactDevice ? 512 : 1024);
@@ -86,7 +88,7 @@
   keyLight.shadow.camera.bottom = -9;
   keyLight.shadow.bias = -.00035;
   scene.add(keyLight);
-  const fillLight = new THREE.DirectionalLight('#dceeff', .85);
+  const fillLight = new THREE.DirectionalLight('#dceeff', .52);
   fillLight.position.set(5, 5, -5);
   scene.add(fillLight);
 
@@ -333,6 +335,34 @@
     }
   }
 
+  // Thick 3D radial seams replace WebGL line primitives (whose linewidth is
+  // effectively 1px on most browsers). The dark groove + cream edge stays
+  // readable on desktop, mobile and Canva's embedded viewport.
+  function addRadialSeam(group, x, z, radius, angleDeg, y, done = false, scale = 1) {
+    const theta = (angleDeg - 90) * Math.PI / 180;
+    const start = .075;
+    const end = radius - .12;
+    const points = [
+      new THREE.Vector3(x + Math.cos(theta) * start, y, z + Math.sin(theta) * start),
+      new THREE.Vector3(x + Math.cos(theta) * (end * .52), y, z + Math.sin(theta) * (end * .52)),
+      new THREE.Vector3(x + Math.cos(theta) * end, y, z + Math.sin(theta) * end)
+    ];
+    const curve = new THREE.CatmullRomCurve3(points);
+    const groove = new THREE.Mesh(
+      new THREE.TubeGeometry(curve, 18, .032 * scale, 8, false),
+      done ? materials.cutDone : materials.cutGroove
+    );
+    groove.renderOrder = 4;
+    group.add(groove);
+    const highlightPoints = points.map(point => new THREE.Vector3(point.x, point.y + .018 * scale, point.z));
+    const highlight = new THREE.Mesh(
+      new THREE.TubeGeometry(new THREE.CatmullRomCurve3(highlightPoints), 18, .009 * scale, 6, false),
+      materials.cutHighlight
+    );
+    highlight.renderOrder = 5;
+    group.add(highlight);
+  }
+
   function addWholePizza(group, x = 0, z = .45, radius = 1.9, opts = {}) {
     addPlate(group, x, z, radius + .31);
     const crust = shadow(new THREE.Mesh(new THREE.CylinderGeometry(radius, radius * .98, .27, 64), materials.crust));
@@ -351,16 +381,17 @@
       cheeseDots.add(dot);
     }
     group.add(cheeseDots);
-    addToppings(group, x, z, radius - .28, 0, 360, 13, 13);
+    // Keep toppings close to the cheese surface instead of floating above it.
+    addToppings(group, x, z, radius - .28, 0, 360, 13, 13, .86);
     if (opts.guides) {
       for (let i = 0; i < opts.guides.n; i++) {
         const angle = opts.guides.offset + i * 360 / opts.guides.n;
-        const theta = (angle - 90) * Math.PI / 180;
-        const pts = [new THREE.Vector3(x, .9, z), new THREE.Vector3(x + Math.cos(theta) * (radius + .12), .9, z + Math.sin(theta) * (radius + .12))];
-        const geo = new THREE.BufferGeometry().setFromPoints(pts);
-        const line = new THREE.Line(geo, new THREE.LineDashedMaterial({ color: opts.guides.done?.includes(i) ? '#8a5a31' : '#fff9e8', dashSize: .12, gapSize: .09, linewidth: 2 }));
-        line.computeLineDistances(); group.add(line);
+        addRadialSeam(group, x, z, radius - .04, angle, .865,
+          Boolean(opts.guides.done?.includes(i)), 1.05);
       }
+      const center = new THREE.Mesh(new THREE.SphereGeometry(.075, 18, 12), materials.crustLight);
+      center.position.set(x, .875, z);
+      group.add(center);
     }
     return { x, z, radius };
   }
@@ -384,13 +415,17 @@
       mesh.userData = { action, index: i, kind: action };
       group.add(mesh);
       const arcPoints = [];
-      for (let j = 0; j <= 14; j++) {
-        const a = ((start + (end - start) * j / 14) - 90) * Math.PI / 180;
-        arcPoints.push(new THREE.Vector3(wx + Math.cos(a) * radius, 1.06 + lift, wz + Math.sin(a) * radius));
+      for (let j = 0; j <= 18; j++) {
+        const a = ((start + (end - start) * j / 18) - 90) * Math.PI / 180;
+        arcPoints.push(new THREE.Vector3(wx + Math.cos(a) * (radius - .025), .955 + lift, wz + Math.sin(a) * (radius - .025)));
       }
-      const arc = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(arcPoints), 18, .105, 8, false), materials.crustLight);
+      const arc = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(arcPoints), 24, .065, 8, false), materials.crustLight);
       group.add(arc);
-      addToppings(group, wx, wz, radius - .23, start, end, 20 + i, Math.max(2, Math.floor(10 / n) + 1), 1.03 + lift);
+      addToppings(group, wx, wz, radius - .23, start, end, 20 + i, Math.max(2, Math.floor(10 / n) + 1), .94 + lift);
+      // Each wedge gets two raised, high-contrast cut edges. They remain visible
+      // even when a selected slice lifts away from the pizza.
+      addRadialSeam(group, wx, wz, radius - .04, start, .945 + lift, isSelected, 1);
+      addRadialSeam(group, wx, wz, radius - .04, end, .945 + lift, isSelected, 1);
       if (isSelected) {
         const glow = new THREE.Mesh(new THREE.SphereGeometry(.07, 12, 8), materials.white);
         glow.position.set(wx, 1.23 + lift, wz); group.add(glow);
@@ -648,7 +683,7 @@
       lastWidth = width; lastHeight = height;
       renderer.setSize(width, height, false);
     }
-    const viewHeight = currentState?.mode === 'drag' && aspect < 1.12 ? 8.2 : 7.25;
+    const viewHeight = aspect < .92 ? 7.85 : (aspect < 1.12 ? 7.35 : 6.95);
     if (viewHeight !== lastViewHeight || aspect !== lastAspect) {
       lastViewHeight = viewHeight; lastAspect = aspect;
       camera.left = -viewHeight * aspect / 2;

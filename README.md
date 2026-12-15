@@ -1,4 +1,4 @@
-# Pizza Pecahan 3D — Premium Clay Kitchen World
+# Pizza Pecahan 3D — Premium Clay Visual Overhaul V2
 
 Upgrade visual 3D untuk **Pizza Pecahan V2.1**. Proyek ini mempertahankan HTML/CSS/JavaScript gameplay asli sebagai sumber kebenaran, lalu menambahkan dunia visual clay matte menggunakan Three.js.
 
@@ -11,6 +11,17 @@ Upgrade visual 3D untuk **Pizza Pecahan V2.1**. Proyek ini mempertahankan HTML/C
 - Pizza Rush (timer, combo, nyawa, antrean pelanggan, skor)
 - XP, level, achievement, dan papan skor
 - Audio dan efek umpan balik
+
+## Visual Overhaul V2
+
+Pembaruan visual ini menargetkan masalah keterbacaan pizza dan kepadatan antarmuka pada versi sebelumnya:
+
+- Garis pembagi pizza memakai geometri tabung 3D (bukan `LineDashedMaterial` yang sering tampak setipis 1 piksel di WebGL).
+- Setiap garis memiliki groove cokelat kontras dan highlight krem agar pembagian 2–12 bagian mudah dikenali.
+- Topping diturunkan mendekati permukaan keju agar tidak terlihat melayang.
+- Kamera dinaikkan sedikit untuk memperjelas bentuk irisan dari tampilan desktop maupun layar sempit.
+- Pencahayaan dan exposure dikurangi agar warna keju, saus, kerak, dan topping tidak terlalu pucat.
+- UI dirapikan: latar lebih tenang, kartu konsisten, tombol lebih jelas, area 3D lebih luas, dan breakpoint embed/mobile diperbaiki.
 
 ## Upgrade visual 3D
 
@@ -33,6 +44,35 @@ python -m http.server 8000
 Kemudian buka `http://localhost:8000`.
 
 Three.js dimuat dari jsDelivr CDN (`three@0.170.0`), sehingga koneksi internet diperlukan untuk visual 3D. Jika CDN/WebGL tidak tersedia, game akan kembali ke visual SVG V2.1.
+
+## Memperbarui repository GitHub yang sudah ada (macOS Catalina)
+
+Setelah menerima ZIP pembaruan, ekstrak ke Downloads. Salin isi folder hasil ekstrak ke folder repository lokal yang sudah terhubung ke GitHub (jangan hapus folder `.git`). Cara yang aman lewat Terminal:
+
+1. Buka Terminal dan masuk ke folder repository lokal Anda. Contoh:
+
+```bash
+cd "/Users/alvin/Downloads/pizza-pecahan-3d 2"
+```
+
+2. Salin file pembaruan ke folder repository. Sesuaikan nama folder sumber jika nama hasil ekstraksi berbeda:
+
+```bash
+rsync -av --exclude='.git' "/Users/alvin/Downloads/pizza-pecahan-3d-visual-overhaul-v2/" ./
+```
+
+3. Periksa perubahan, lalu commit dan push:
+
+```bash
+git status
+git add -A
+git commit -m "Visual overhaul V2: clearer pizza cuts and polished UI"
+git push
+```
+
+4. Buka tab **Actions** di GitHub. Workflow otomatis berjalan setiap kali ada push ke `main`. Tunggu tanda centang hijau sebelum membuka ulang GitHub Pages.
+
+**Penting:** jangan menghapus folder `.git` di repository lokal. Folder itu menyimpan hubungan dengan repository GitHub sehingga Anda tidak perlu membuat token atau repository baru untuk setiap update.
 
 ## Deploy ke GitHub Pages
 
@@ -76,6 +116,9 @@ pizza-pecahan-3d/
 ```
 
 ## Catatan teknis
+
+- Pembaruan V2 ini hanya mengubah lapisan visual pada `src/three-world.js` dan `src/clay.css`; file gameplay `index.html` dan source asli V2.1 tidak diubah.
+- Untuk update berikutnya, edit file di folder repository lokal, kemudian jalankan `git add -A`, `git commit -m "pesan update"`, dan `git push`. GitHub Actions akan deploy otomatis.
 
 - File asli V2.1 disimpan di `original/` sebagai referensi/backup.
 - `index.html` menghapus runtime editor Canva yang tidak tersedia pada GitHub Pages.
