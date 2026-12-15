@@ -4,7 +4,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#163F32">
   <meta name="description" content="Pizza Pecahan — permainan edukasi interaktif untuk belajar pecahan melalui aktivitas dapur dan pizza.">
-  <title>Pizza Pecahan V2.3 — Dapur Kreatif</title>
+  <title>Pizza Pecahan V2.4 — Premium Learning Polish</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@500;700;800&amp;display=swap" rel="stylesheet">
   <style>
@@ -764,6 +764,81 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
  .kitchen-reward-list{gap:4px}.kitchen-reward b{font-size:8px}
 }
 
+
+/* ================= V2.4 — PREMIUM LEARNING POLISH ================= */
+:root{scroll-behavior:smooth}
+button,input,select{font:inherit}
+button{ -webkit-tap-highlight-color:transparent }
+button:focus-visible,[tabindex="0"]:focus-visible,input:focus-visible{
+  outline:3px solid #E7B94C!important;outline-offset:3px!important;
+}
+.tab{white-space:nowrap;flex:0 0 auto}
+.mode,.card,.panel,.stage{min-width:0}
+img{max-width:100%}
+.kitchen-stepper{
+  width:100%;display:flex;align-items:center;justify-content:center;gap:7px;
+  padding:10px 12px;border-radius:14px;background:#F8F3E9;border:1px solid #EDE2D2;
+}
+.kitchen-stepper>i{height:2px;flex:1;max-width:38px;background:#D9D0C2;border-radius:4px}
+.kitchen-step{display:flex;align-items:center;gap:6px;min-width:0;color:#8A9189;opacity:.78}
+.kitchen-step span{
+  display:grid;place-items:center;width:25px;height:25px;flex:none;border-radius:50%;
+  background:#E6E0D6;color:#6E776F;font:700 12px Fredoka,sans-serif;
+}
+.kitchen-step b{font:700 10px Nunito,sans-serif;white-space:nowrap}
+.kitchen-step.active{color:#20583B;opacity:1}
+.kitchen-step.active span{background:#2F7A4C;color:#fff;box-shadow:0 0 0 4px #DDEEE0}
+.kitchen-step.complete{color:#2F7A4C;opacity:1}
+.kitchen-step.complete span{background:#DDEEE0;color:#28613F}
+.kitchen-panel .panel-mascot{
+  display:block;right:13px;bottom:12px;width:72px;height:86px;
+  object-fit:contain;opacity:1;filter:drop-shadow(0 5px 6px rgba(65,49,29,.14));
+  transform-origin:bottom center;
+}
+.kitchen-panel .panel-mascot.mascot-pop{animation:pandaPop .38s ease-out}
+@keyframes pandaPop{0%{transform:translateY(7px) scale(.92)}65%{transform:translateY(-3px) scale(1.04)}100%{transform:translateY(0) scale(1)}}
+.kitchen-feedback{border:1px solid #E8DDCB;transition:background .2s,border-color .2s}
+.kitchen-slice:focus{outline:none;filter:brightness(1.08);stroke:#2F7A4C}
+.k-topper{min-height:98px;touch-action:manipulation}
+.k-topper:focus-visible{outline-offset:2px}
+.k-tool{min-height:62px;touch-action:manipulation}
+.kitchen-order-strip,.kitchen-fraction-card,.kitchen-collection{min-width:0}
+.kitchen-recipe-card,.kitchen-reward{overflow-wrap:anywhere}
+.btn,.tab,.k-diff-btn,.sound{touch-action:manipulation}
+@media(max-width:860px){
+  .top{align-items:center}
+  .tabs{width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;justify-content:flex-start;
+    border-radius:17px;scrollbar-width:thin;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+  .tabs::-webkit-scrollbar{height:4px}
+  .tabs::-webkit-scrollbar-thumb{background:rgba(255,255,255,.25);border-radius:9px}
+  .tab{padding:10px 14px}
+  main{padding-left:16px;padding-right:16px}
+}
+@media(max-width:650px){
+  .kitchen-stepper{gap:4px;padding:9px 7px}
+  .kitchen-step{gap:4px}
+  .kitchen-step span{width:23px;height:23px;font-size:11px}
+  .kitchen-step b{font-size:9px}
+  .kitchen-stepper>i{max-width:18px}
+  .kitchen-panel .panel-mascot{width:58px;height:70px;right:8px;bottom:8px}
+  .kitchen-panel-actions{padding-right:62px!important}
+  .kitchen-feedback{font-size:12px}
+}
+@media(max-width:390px){
+  .kitchen-stepper{gap:3px}
+  .kitchen-step b{font-size:8px}
+  .kitchen-step span{width:21px;height:21px}
+  .kitchen-stepper>i{max-width:11px}
+  .kitchen-order-fraction{min-width:35px}
+  .kitchen-customer{width:45px;height:45px}
+  .kitchen-order-copy b{font-size:13px}
+  .kitchen-recipe-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  .kitchen-panel .panel-mascot.mascot-pop{animation:none}
+}
+
 </style>
 </head>
  <body>
@@ -1046,7 +1121,7 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
      <p class="err" id="dSaveErr"></p>
     </div>
    </section>
-   <!-- DAPUR KREATIF V2.2 -->
+   <!-- DAPUR KREATIF V2.4 -->
    <section class="mode kitchen-layout" id="mode-kitchen">
     <div class="stage card kitchen-main">
      <div class="kitchen-order-strip">
@@ -1059,6 +1134,15 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
       <div id="kitchenToast" class="toast" aria-live="polite"></div>
      </div>
      <div class="kitchen-progress-row"><span id="kitchenStep">Langkah 1 · Pipihkan adonan</span><span><b id="kitchenProgress">0 dari 1 bagian terisi</b> · Skor <b id="kScore">0</b></span></div>
+     <div class="kitchen-stepper" id="kitchenStepper" aria-label="Tahapan membuat pizza">
+      <div class="kitchen-step active" data-k-step="prepare"><span>1</span><b>Siapkan</b></div>
+      <i aria-hidden="true"></i>
+      <div class="kitchen-step" data-k-step="cut"><span>2</span><b>Potong</b></div>
+      <i aria-hidden="true"></i>
+      <div class="kitchen-step" data-k-step="topping"><span>3</span><b>Hias</b></div>
+      <i aria-hidden="true"></i>
+      <div class="kitchen-step" data-k-step="served"><span>★</span><b>Sajikan</b></div>
+     </div>
      <div class="kitchen-tool-actions" aria-label="Peralatan koki interaktif">
       <button class="k-tool" id="kPrepareBtn" type="button"><img src="assets/ingredients/rolling-pin.png" alt=""><span><b>1. Pipihkan</b><small>Penggilas adonan</small></span></button>
       <button class="k-tool" id="kCutBtn" type="button" disabled><img src="assets/ingredients/pizza-cutter.png" alt=""><span><b>2. Potong</b><small>Pembagi pizza</small></span></button>
@@ -1068,7 +1152,7 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px so
      <p class="hint">Selesaikan alat sesuai urutan. Setelah pizza dipotong, ketuk bagian pizza atau seret topping ke atasnya.</p>
     </div>
     <div class="panel card kitchen-panel">
-     <img class="panel-mascot" src="assets/mascot/panda-teaching.png" alt="Panda koki sedang mengajar">
+     <img id="kitchenMascot" class="panel-mascot" src="assets/mascot/panda-teaching.png" alt="Panda koki sedang mengajar">
      <div class="coach-bubble"><img src="assets/ui/speech-bubble.png" alt=""><span id="kCoachText">Ayo siapkan adonan, lalu hias bagian pizza sesuai pesanan!</span></div>
      <h2>Dekorasi pizza dengan pecahan</h2>
      <p class="lead small">Pilih topping yang diminta pelanggan, lalu isi jumlah potongan yang tepat.</p>
@@ -1484,11 +1568,29 @@ function kitchenRender(){
   $('#kitchenProgress').textContent=`${placed} dari ${target} bagian terisi · ${correct} tepat`;$('#kScore').textContent=K.score;
   const stepText={prepare:'Langkah 1 · Pipihkan adonan',cut:'Langkah 2 · Potong menjadi bagian sama besar',topping:'Langkah 3 · Tambahkan topping',served:'Pesanan selesai · Hebat, Koki!'};
   $('#kitchenStep').textContent=stepText[K.phase];
+  document.querySelectorAll('[data-k-step]').forEach(step=>{
+    const order=['prepare','cut','topping','served'];
+    const current=order.indexOf(K.phase),idx=order.indexOf(step.dataset.kStep);
+    step.classList.toggle('active',idx===current);
+    step.classList.toggle('complete',idx<current);
+    if(idx===current)step.setAttribute('aria-current','step');else step.removeAttribute('aria-current');
+  });
+  const mascot=$('#kitchenMascot');
+  if(mascot){
+    const mood=K.phase==='served'?'panda-celebrate':K.phase==='prepare'?'panda-wave':K.phase==='cut'?'panda-thinking':(correct>=K.order.p&&K.order.p>0?'panda-celebrate':correct>0?'panda-thinking':'panda-teaching');
+    mascot.src=`assets/mascot/${mood}.png`;
+    mascot.alt=({ 'panda-celebrate':'Panda koki ikut merayakan pesanan yang selesai','panda-wave':'Panda koki menyapa dan memberi semangat','panda-thinking':'Panda koki sedang berpikir','panda-teaching':'Panda koki sedang menjelaskan pecahan'})[mood];
+    mascot.classList.remove('mascot-pop');void mascot.offsetWidth;mascot.classList.add('mascot-pop');
+  }
   $('#kPrepareBtn').disabled=K.phase!=='prepare';$('#kPrepareBtn').classList.toggle('done',K.phase!=='prepare');
   $('#kCutBtn').disabled=K.phase!=='cut';$('#kCutBtn').classList.toggle('done',K.phase==='topping'||K.phase==='served');
   $('#kServeBtn').disabled=K.phase!=='topping'||placed===0;$('#kServeBtn').classList.toggle('done',K.phase==='served');
   $('#kNextBtn').hidden=K.phase!=='served';$('#kClearBtn').disabled=K.phase!=='topping'||placed===0;
-  document.querySelectorAll('.k-topper').forEach(b=>b.classList.toggle('selected',b.dataset.kTopping===K.selected));
+  document.querySelectorAll('.k-topper').forEach(b=>{
+    const active=b.dataset.kTopping===K.selected;
+    b.classList.toggle('selected',active);
+    b.setAttribute('aria-pressed',String(active));
+  });
   kitchenRenderCollection();
   if(K.phase==='prepare')$('#kCoachText').textContent='Langkah pertama: gunakan penggilas untuk menyiapkan adonan pizza.';
   else if(K.phase==='cut')$('#kCoachText').textContent=`Bagus! Sekarang gunakan pemotong untuk membagi pizza menjadi ${K.order.n} bagian sama besar.`;
@@ -1500,12 +1602,26 @@ function kitchenCut(){if(K.phase!=='cut')return;K.phase='topping';sfx.cut();toas
 function kitchenSelectTopping(key){if(!KITCHEN_TOPPINGS.some(t=>t.key===key))return;K.selected=key;sfx.pop();kitchenRender();}
 function kitchenPlaceTopping(index,key){
   if(K.phase!=='topping')return;
-  if(K.placed[index]){delete K.placed[index];sfx.pop();kitchenRender();return;}
-  if(Object.keys(K.placed).length>=K.order.p){toast($('#kitchenToast'),`Pesanan hanya membutuhkan ${K.order.p} bagian. Hapus salah satu topping untuk menggantinya.`,'bad');return;}
-  K.placed[index]=key;sfx.pop();
+  const existing=K.placed[index];
+  if(existing===key){
+    delete K.placed[index];
+    $('#kFeedback').textContent='Topping pada bagian ini dihapus. Pilih bahan lalu isi kembali jika diperlukan.';
+    sfx.pop();kitchenRender();return;
+  }
+  if(!existing&&Object.keys(K.placed).length>=K.order.p){
+    toast($('#kitchenToast'),`Pesanan hanya membutuhkan ${K.order.p} bagian. Ketuk topping pada bagian yang ingin diganti.`,'bad');
+    $('#kFeedback').textContent=`Kamu sudah mengisi ${K.order.p} bagian. Untuk mengganti bahan, pilih topping baru lalu ketuk bagian yang sudah terisi.`;
+    return;
+  }
+  K.placed[index]=key;
+  sfx.pop();
   const item=KITCHEN_TOPPINGS.find(t=>t.key===key);
-  if(key!==K.order.topping.key)$('#kFeedback').textContent=`Topping ${item.label} sudah diletakkan. Pesanan meminta ${K.order.topping.label}; ketuk bagian itu lagi untuk menghapus dan menggantinya.`;
-  else $('#kFeedback').textContent=`Bagus! ${kitchenCorrectCount()} dari ${K.order.p} bagian pesanan sudah memakai ${K.order.topping.label}.`;
+  if(key!==K.order.topping.key){
+    $('#kFeedback').textContent=`Ini ${item.label}, sedangkan pelanggan meminta ${K.order.topping.label}. Tidak apa-apa, pilih ${K.order.topping.label} lalu ketuk bagian ini untuk menggantinya.`;
+    $('#kCoachText').textContent=`Coba lagi, Koki! Cocokkan topping dengan pesanan ${K.order.topping.label}.`;
+  }else{
+    $('#kFeedback').textContent=`Bagus! ${kitchenCorrectCount()} dari ${K.order.p} bagian sudah memakai ${K.order.topping.label}. Pembilang menunjukkan bagian yang kamu isi.`;
+  }
   kitchenRender();
 }
 function kitchenClear(){if(K.phase!=='topping')return;K.placed={};$('#kFeedback').textContent='Semua topping dihapus. Coba isi bagian yang diminta pelanggan.';kitchenRender();}
@@ -1515,7 +1631,10 @@ function kitchenServe(){
   const placed=Object.keys(K.placed).length,correct=kitchenCorrectCount();
   if(placed!==K.order.p||correct!==K.order.p){
     const msg=correct===K.order.p&&placed===K.order.p?'':`Belum tepat: ${correct}/${K.order.p} bagian memakai topping ${K.order.topping.label}.`;
-    $('#kFeedback').textContent=msg||'Periksa kembali topping pada pizza.';toast($('#kitchenToast'),msg||'Periksa pesananmu.','bad');shake($('#kitchenSvg'));sfx.miss();return;
+    $('#kFeedback').textContent=msg||'Periksa kembali topping pada pizza.';
+    $('#kCoachText').textContent=`Ingat: penyebut ${K.order.n} adalah jumlah semua potongan. Pembilang ${K.order.p} adalah jumlah potongan yang harus memakai ${K.order.topping.label}.`;
+    const mascot=$('#kitchenMascot');if(mascot){mascot.src='assets/mascot/panda-thinking.png';mascot.alt='Panda koki membantu memeriksa jawaban';}
+    toast($('#kitchenToast'),msg||'Periksa pesananmu.','bad');shake($('#kitchenSvg'));sfx.miss();return;
   }
   const prize={santai:{score:80,xp:25,coins:1},normal:{score:100,xp:35,coins:2},chef:{score:140,xp:50,coins:3}}[K.diff]||{score:100,xp:35,coins:2};
   K.phase='served';K.score+=prize.score;
