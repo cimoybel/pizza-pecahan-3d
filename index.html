@@ -3,8 +3,9 @@
  <head><meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#163F32">
+  <meta name="application-version" content="2.9.2">
   <meta name="description" content="Pizza Pecahan — permainan edukasi interaktif untuk belajar pecahan melalui aktivitas dapur dan pizza.">
-  <title>Pizza Pecahan V2.4 — Premium Learning Polish</title>
+  <title>Pizza Pecahan V2.9.2 — Mobile Play Workspace</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@500;700;800&amp;display=swap" rel="stylesheet">
   <style>
@@ -839,6 +840,851 @@ img{max-width:100%}
   .kitchen-panel .panel-mascot.mascot-pop{animation:none}
 }
 
+
+
+/* ================= V2.5 — PANDA CHEF REACTIONS ================= */
+.hero-mascot,.panel-mascot,.rush-mascot,.adventure-mascot img{transform-origin:50% 88%;will-change:transform}
+.hero-mascot.panda-wave,.panel-mascot.panda-wave,.rush-mascot.panda-wave,.adventure-mascot img.panda-wave{animation:pandaWave .78s cubic-bezier(.2,.8,.2,1)}
+.hero-mascot.panda-think,.panel-mascot.panda-think,.rush-mascot.panda-think,.adventure-mascot img.panda-think{animation:pandaThink .72s ease-in-out}
+.hero-mascot.panda-cheer,.panel-mascot.panda-cheer,.rush-mascot.panda-cheer,.adventure-mascot img.panda-cheer{animation:pandaCheer .82s cubic-bezier(.2,.85,.25,1.2)}
+.hero-mascot.panda-encourage,.panel-mascot.panda-encourage,.rush-mascot.panda-encourage,.adventure-mascot img.panda-encourage{animation:pandaEncourage .72s ease-in-out}
+.coach-bubble span{transition:opacity .16s ease,transform .16s ease}
+.coach-bubble span.panda-line-update{animation:pandaLineIn .28s ease-out}
+@keyframes pandaWave{0%,100%{transform:translateY(0) rotate(0)}22%{transform:translateY(-5px) rotate(-7deg)}48%{transform:translateY(-2px) rotate(6deg)}72%{transform:translateY(-4px) rotate(-4deg)}}
+@keyframes pandaThink{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-4px) rotate(4deg)}68%{transform:translateY(-2px) rotate(-3deg)}}
+@keyframes pandaCheer{0%{transform:translateY(0) scale(1)}32%{transform:translateY(-13px) scale(1.07) rotate(-5deg)}58%{transform:translateY(0) scale(.98) rotate(4deg)}78%{transform:translateY(-5px) scale(1.03)}100%{transform:translateY(0) scale(1)}}
+@keyframes pandaEncourage{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-6px) rotate(-3deg)}70%{transform:translateY(0) rotate(3deg)}}
+@keyframes pandaLineIn{from{opacity:.45;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){
+ .hero-mascot,.panel-mascot,.rush-mascot,.adventure-mascot img,.coach-bubble span{animation:none!important;transition:none!important}
+ .hero-mascot{animation:none!important}
+}
+
+
+/* ================= V2.6 — ADVENTURE MAP ================= */
+.hero-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.map-home-btn{min-height:54px;padding:12px 18px}
+.adventure-mode.active{display:block}
+.adventure-wrap{width:100%;min-width:0}
+.adventure-hero{
+ display:flex;align-items:center;justify-content:space-between;gap:24px;
+ min-height:245px;padding:28px 32px;overflow:hidden;
+ background:linear-gradient(120deg,#FFFDF7 0%,#F7E9D1 100%);
+}
+.adventure-copy{min-width:0;max-width:700px;flex:1}
+.adventure-copy .eyebrow{display:inline-flex;padding:6px 10px;border-radius:999px;background:#E7F1E6;color:#2F7047;font:700 10px Nunito,sans-serif;letter-spacing:.09em}
+.adventure-copy h2{margin:12px 0 7px;color:#244B36;font:700 clamp(27px,4vw,39px) Fredoka,sans-serif}
+.adventure-copy>p{max-width:620px;margin:0;color:#647267;font-size:14px;line-height:1.55}
+.adventure-progress{max-width:500px;margin-top:17px}
+.adventure-progress-top{display:flex;justify-content:space-between;gap:10px;color:#31553E;font:700 12px Fredoka,sans-serif;margin-bottom:7px}
+.adventure-progress-top span{color:#A16B1C}
+.adventure-track{height:13px;border-radius:99px;background:#E6DDCD;overflow:hidden;box-shadow:inset 0 1px 2px rgba(50,40,20,.08)}
+.adventure-track span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#75B66B,#E8BD56);transition:width .35s ease}
+.adventure-copy .adventure-hint{margin-top:9px;font-size:11px;color:#8A795F;min-height:1.4em}
+.adventure-mascot{position:relative;flex:0 0 180px;height:180px;display:grid;place-items:center}
+.adventure-mascot img{width:155px;height:155px;object-fit:contain;filter:drop-shadow(0 8px 8px rgba(70,48,23,.13));animation:pandaWave .9s ease-in-out}
+.adventure-speech{position:absolute;right:-5px;top:4px;max-width:155px;padding:9px 11px;border-radius:14px;background:#fff;border:1px solid #E9DDC8;color:#31553E;font:700 11px/1.35 Nunito,sans-serif;box-shadow:0 4px 0 rgba(60,45,24,.08)}
+.adventure-speech:after{content:"";position:absolute;left:18px;bottom:-7px;width:12px;height:12px;background:#fff;border-right:1px solid #E9DDC8;border-bottom:1px solid #E9DDC8;transform:rotate(45deg)}
+.adventure-worlds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px;align-items:stretch}
+.adventure-world{min-width:0;padding:16px;border-radius:22px;background:#FFF9EF;border:2px solid #E8DDCB;box-shadow:0 7px 0 rgba(0,0,0,.10);position:relative;overflow:hidden}
+.adventure-world:before{content:"";position:absolute;inset:0 0 auto;height:7px;background:#7FAE6E}
+.world-city:before{background:#E6B34D}.world-academy:before{background:#7B9CC5}
+.world-heading{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;align-items:center;padding:5px 0 13px;border-bottom:1px dashed #DED1BC}
+.world-emblem{width:46px;height:46px;display:grid;place-items:center;border-radius:15px;background:#E7F1E6;font-size:25px}
+.world-city .world-emblem{background:#FFF0D0}.world-academy .world-emblem{background:#E7EDF7}
+.world-heading small{display:block;color:#9A896D;font:800 9px Nunito,sans-serif;letter-spacing:.12em}
+.world-heading h3{margin:2px 0 2px;color:#294B37;font:700 20px Fredoka,sans-serif}
+.world-heading p{margin:0;color:#7A8177;font-size:10px;line-height:1.35}
+.world-state{grid-column:2;justify-self:start;padding:4px 8px;border-radius:99px;background:#E3F0E3;color:#2F7047;font:800 8px Nunito,sans-serif;letter-spacing:.06em}
+.world-state.locked{background:#ECE7DE;color:#8A8378}
+.world-route{padding-top:12px;display:flex;flex-direction:column;gap:0}
+.map-mission{width:100%;min-width:0;display:grid;grid-template-columns:39px minmax(0,1fr) auto;align-items:center;gap:8px;text-align:left;padding:10px 8px;border:1px solid #E8DECE;border-radius:14px;background:#fff;color:#314B3A;cursor:pointer;transition:transform .15s,border-color .15s,background .15s}
+.map-mission:not(:disabled):hover{transform:translateY(-2px);border-color:#91B78D;background:#FBFFF9}
+.map-mission:disabled{cursor:not-allowed;opacity:.58;background:#F0ECE5}
+.map-mission.complete{border-color:#A9CDA5;background:#F0F8EF}
+.mission-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:#F5EFDF;font-size:20px}
+.mission-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mission-copy b{font:700 12px Fredoka,sans-serif;color:#31533D}
+.mission-copy small{font:600 9px/1.35 Nunito,sans-serif;color:#81877E}
+.mission-status{padding:4px 6px;border-radius:99px;background:#EDE8DF;color:#827A6D;font:800 8px Nunito,sans-serif;white-space:nowrap}
+.map-mission.available .mission-status{background:#FFF0CB;color:#8B611B}
+.map-mission.complete .mission-status{background:#DCEEDB;color:#2E7145}
+.route-link{height:13px;width:2px;margin:0 0 0 26px;background:repeating-linear-gradient(to bottom,#C9B99F 0 3px,transparent 3px 6px)}
+.adventure-footer{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:17px}
+.adventure-tip{display:flex;align-items:center;gap:10px;max-width:700px;padding:12px 15px;border-radius:16px;background:rgba(255,255,255,.94);border:1px solid rgba(230,220,202,.8)}
+.adventure-tip>span{font-size:24px}
+.adventure-tip b{font:700 12px Fredoka,sans-serif;color:#31533D}
+.adventure-tip p{margin:2px 0 0;color:#788177;font-size:10px;line-height:1.4}
+@media(max-width:980px){
+ .adventure-worlds{grid-template-columns:1fr}
+ .adventure-world{padding:14px}
+ .world-route{display:grid;grid-template-columns:1fr 22px 1fr;align-items:center}
+ .route-link{width:auto;height:2px;margin:0;background:repeating-linear-gradient(to right,#C9B99F 0 4px,transparent 4px 8px)}
+ .adventure-world:nth-child(2) .world-route,.adventure-world:nth-child(3) .world-route{grid-template-columns:1fr 22px 1fr}
+}
+@media(max-width:650px){
+ .hero-actions{align-items:stretch}
+ .hero-actions .btn{width:100%;justify-content:center}
+ .adventure-hero{padding:19px;min-height:0;gap:8px}
+ .adventure-copy h2{font-size:28px}
+ .adventure-copy>p{font-size:12px;max-width:100%}
+ .adventure-mascot{flex:0 0 78px;height:105px;align-self:flex-start;margin-top:10px}
+ .adventure-mascot img{width:85px;height:85px}
+ .adventure-speech{display:none}
+ .adventure-progress{margin-top:13px}
+ .adventure-worlds{gap:12px;margin-top:13px}
+ .adventure-world{padding:12px;border-radius:18px}
+ .world-heading{grid-template-columns:42px minmax(0,1fr);gap:8px}
+ .world-emblem{width:40px;height:40px;font-size:22px}
+ .world-heading h3{font-size:18px}
+ .world-route{display:flex}
+ .route-link{height:11px;width:2px;margin-left:25px;background:repeating-linear-gradient(to bottom,#C9B99F 0 3px,transparent 3px 6px)}
+ .map-mission{grid-template-columns:35px minmax(0,1fr) auto;padding:9px 7px;gap:7px}
+ .mission-icon{width:33px;height:33px;font-size:18px}
+ .mission-copy b{font-size:11px}
+ .mission-copy small{font-size:9px}
+ .mission-status{font-size:7px;padding:4px 5px}
+ .adventure-footer{align-items:stretch;flex-direction:column}
+ .adventure-footer>.btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+ .adventure-mascot img,.map-mission,.adventure-track span{animation:none!important;transition:none!important}
+}
+
+
+/* ================= V2.7 — MOBILE PANDA COACH ================= */
+.cut-mobile-guide{display:none;}
+@media(max-width:860px){
+  /* Place Panda inside the cutting stage so guidance stays beside the pizza on compact screens. */
+  #mode-cut .stage{gap:10px;padding:16px;}
+  #mode-cut .cut-mobile-guide{width:100%;display:flex;align-items:center;gap:10px;padding:8px 10px;margin:0 0 1px;border-radius:17px;background:#F2EBDD;border:1px solid #E7DCCB;}
+  #mode-cut .cut-mobile-guide img{width:58px;height:58px;flex:0 0 58px;object-fit:contain;object-position:center;filter:drop-shadow(0 3px 3px rgba(65,49,29,.12));}
+  #mode-cut .cut-mobile-message{position:relative;flex:1;min-width:0;padding:10px 12px;border-radius:13px;background:#fff;border:1px solid #E7DDCE;color:#31513C;font:800 12px/1.35 Nunito,sans-serif;}
+  #mode-cut .cut-mobile-message:before{content:"";position:absolute;left:-6px;top:21px;width:10px;height:10px;background:#fff;border-left:1px solid #E7DDCE;border-bottom:1px solid #E7DDCE;transform:rotate(45deg);}
+  #mode-cut .cut-panel .panel-mascot,#mode-cut .cut-panel .coach-bubble{display:none!important;}
+  #mode-cut .stage .hud{gap:10px 14px;justify-content:space-between;}
+  #mode-cut .stage .hud>div{min-width:44px;}
+  #mode-cut .stage .hud b{font-size:23px;}
+  #mode-cut .svgWrap{width:100%;max-width:520px;}
+  #mode-cut #cutSvg{width:100%;max-width:470px;height:auto;}
+  #mode-cut .cut-panel{padding:16px;}
+}
+@media(max-width:560px){
+  #mode-cut .stage{padding:13px;gap:9px;border-radius:20px;}
+  #mode-cut .cut-mobile-guide{gap:8px;padding:7px 8px;border-radius:14px;}
+  #mode-cut .cut-mobile-guide img{width:50px;height:50px;flex-basis:50px;}
+  #mode-cut .cut-mobile-message{padding:8px 10px;font-size:11px;}
+  #mode-cut .cut-mobile-message:before{top:17px;}
+  #mode-cut .stage .hud{gap:7px 10px;}
+  #mode-cut .stage .hudL{font-size:9px;}
+  #mode-cut .stage .hud b{font-size:20px;}
+  #mode-cut .stage .hearts svg{width:21px;height:21px;}
+  #mode-cut .timer{margin:0;width:100%;}
+  #mode-cut .pizzaSvg{max-width:100%;}
+  #mode-cut #cutBtn,#mode-cut #pauseBtn{min-height:48px;}
+  #mode-cut .cut-panel .ticket{margin-bottom:12px;}
+  #mode-cut .cut-panel .pizza-example-row{margin:8px 0 10px;}
+  #mode-cut .cut-panel .tool-shelf{margin-top:8px;}
+}
+@media(prefers-reduced-motion:reduce){#mode-cut .cut-mobile-guide img{animation:none!important;transition:none!important;}}
+
+
+/* ================= V2.8 — PARENT & TEACHER DASHBOARD ================= */
+#mode-report.active{display:block}
+.report-wrap{width:100%;min-width:0}
+.report-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin:4px 0 18px}
+.report-heading .eyebrow{display:inline-block;color:#39724E;font:800 10px Nunito,sans-serif;letter-spacing:.1em}
+.report-heading h2{margin:7px 0 5px;color:#244B36;font:700 clamp(26px,3.8vw,36px) Fredoka,sans-serif}
+.report-heading p{margin:0;color:#68756C;font-size:13px}
+.report-actions{display:flex;gap:8px;flex-wrap:wrap}
+.report-actions .btn{white-space:nowrap}
+.report-profile{display:flex;align-items:center;gap:14px;padding:16px 20px;margin-bottom:14px}
+.report-avatar{width:58px;height:58px;display:grid;place-items:center;border-radius:18px;background:#E9F2E6;font-size:30px;flex:0 0 auto}
+.report-profile-copy{min-width:0;flex:1}
+.report-profile-copy small,.report-level span{display:block;color:#8B806D;font:800 9px Nunito,sans-serif;letter-spacing:.12em}
+.report-profile-copy h3{margin:3px 0;color:#2B503A;font:700 21px Fredoka,sans-serif;overflow-wrap:anywhere}
+.report-profile-copy p{margin:0;color:#849087;font-size:10px}
+.report-level{min-width:76px;padding:8px 13px;border-radius:14px;background:#F8EFCF;text-align:center}
+.report-level b{display:block;color:#8B621B;font:700 27px Fredoka,sans-serif;line-height:1.1}
+.report-level small{display:block;margin-top:2px;color:#977B48;font:700 9px Nunito,sans-serif}
+.report-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.report-kpi{min-width:0;padding:15px 16px;border-radius:18px;background:#FFFDF8;border:1px solid #E8DFD1;box-shadow:0 5px 0 rgba(0,0,0,.07);display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:8px;align-items:center}
+.kpi-icon{grid-row:span 3;width:32px;height:32px;border-radius:11px;background:#F5EEDC;display:grid;place-items:center;font-size:17px}
+.report-kpi small{color:#817A6D;font:700 10px Nunito,sans-serif}
+.report-kpi b{color:#2D563D;font:700 25px Fredoka,sans-serif;line-height:1.1}
+.report-kpi em{color:#9A9387;font:600 9px Nunito,sans-serif;font-style:normal}
+.report-columns{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin-bottom:14px}
+.report-panel{min-width:0;padding:18px}
+.report-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.report-panel-heading small{color:#9B896B;font:800 9px Nunito,sans-serif;letter-spacing:.12em}
+.report-panel-heading h3{margin:3px 0 0;color:#2D503A;font:700 21px Fredoka,sans-serif}
+.report-panel-heading>span{font-size:24px}
+.report-activity-list{display:grid;gap:9px}
+.report-activity{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:9px;align-items:center;padding:9px 10px;border-radius:13px;background:#FAF7F0;border:1px solid #EEE5D8}
+.report-activity-icon{width:34px;height:34px;border-radius:10px;background:#EAF1E5;display:grid;place-items:center;font-size:17px}
+.report-activity-copy{min-width:0}
+.report-activity-copy b{display:block;color:#365640;font:700 12px Fredoka,sans-serif}
+.report-activity-copy small{display:block;color:#88877C;font:600 9px/1.35 Nunito,sans-serif}
+.report-activity-count{color:#87621F;font:700 15px Fredoka,sans-serif;white-space:nowrap}
+.report-footnote{margin:11px 0 0;color:#89877D;font:600 9px/1.5 Nunito,sans-serif}
+.report-recommendations{display:grid;gap:9px}
+.report-recommendation{display:flex;align-items:flex-start;gap:9px;padding:10px 11px;border-radius:13px;background:#F7F3E9;border:1px solid #EEE4D2}
+.report-recommendation>span{font-size:17px;line-height:1.2}
+.report-recommendation b{display:block;color:#365640;font:700 11px Fredoka,sans-serif}
+.report-recommendation p{margin:2px 0 0;color:#777F75;font:600 9px/1.45 Nunito,sans-serif}
+.report-badge-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.report-badge{min-width:0;padding:11px 7px;border-radius:13px;background:#F4F0E7;text-align:center;border:1px solid #E9E0D2}
+.report-badge.earned{background:#F0F7E9;border-color:#CFE0C6}
+.report-badge-icon{font-size:23px;display:block;filter:grayscale(1);opacity:.42}
+.report-badge.earned .report-badge-icon{filter:none;opacity:1}
+.report-badge b{display:block;margin-top:5px;color:#536252;font:700 10px Fredoka,sans-serif;overflow-wrap:anywhere}
+.report-badge small{display:block;margin-top:2px;color:#999184;font:600 8px/1.3 Nunito,sans-serif}
+.report-privacy{display:flex;gap:10px;align-items:flex-start;padding:13px 15px;margin-top:14px;border-radius:15px;background:#EAF0E7;border:1px solid #D7E4D1;color:#526B55}
+.report-privacy>span{font-size:20px}
+.report-privacy p{margin:0;font:600 10px/1.55 Nunito,sans-serif}
+.report-privacy b{color:#31583B}
+@media(max-width:850px){
+ .report-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .report-columns{grid-template-columns:1fr}
+ .report-badge-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media(max-width:620px){
+ .report-heading{align-items:stretch;flex-direction:column}
+ .report-heading h2{font-size:27px}
+ .report-heading p{font-size:11px}
+ .report-actions{display:grid;grid-template-columns:1fr 1fr}
+ .report-actions .btn{font-size:11px;padding:10px 8px}
+ .report-profile{padding:12px;gap:10px}
+ .report-avatar{width:48px;height:48px;border-radius:14px;font-size:25px}
+ .report-profile-copy h3{font-size:17px}
+ .report-level{min-width:62px;padding:7px 9px}
+ .report-kpis{gap:8px}
+ .report-kpi{padding:11px 9px;grid-template-columns:27px minmax(0,1fr);column-gap:6px}
+ .kpi-icon{width:27px;height:27px;font-size:15px}
+ .report-kpi b{font-size:21px}
+ .report-kpi small{font-size:9px}
+ .report-kpi em{font-size:8px}
+ .report-panel{padding:13px}
+ .report-badge-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .report-badge:last-child:nth-child(odd){grid-column:1/-1}
+}
+@media print{
+ @page{size:A4;margin:12mm}
+ body{background:#fff!important}
+ body *{visibility:hidden!important}
+ #mode-report,#mode-report *{visibility:visible!important}
+ #mode-report{display:block!important;position:absolute!important;inset:0!important;width:100%!important;padding:0!important;margin:0!important;background:#fff!important}
+ #mode-report .report-wrap{max-width:none!important}
+ #mode-report .report-actions{display:none!important}
+ #mode-report .card,#mode-report .report-kpi{box-shadow:none!important;break-inside:avoid}
+ #mode-report .report-columns{grid-template-columns:1fr 1fr}
+ #mode-report .report-badge-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+ #mode-report .report-privacy{background:#f2f5ef!important}
+}
+
+
+/* ================= V2.9 — LEARNING ANALYTICS ================= */
+.report-learning-analytics{margin-bottom:14px}
+.analytics-intro{margin:-4px 0 13px;color:#7B8177;font:600 10px/1.55 Nunito,sans-serif}
+.analytics-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:13px}
+.analytics-summary>div{padding:11px 13px;border-radius:13px;background:#F6F2E8;border:1px solid #ECE2D2}
+.analytics-summary small{display:block;color:#8B826F;font:700 9px Nunito,sans-serif}
+.analytics-summary b{display:block;margin-top:3px;color:#31583D;font:700 23px Fredoka,sans-serif}
+.analytics-table-wrap{width:100%;overflow-x:auto;border:1px solid #EAE1D5;border-radius:13px}
+.analytics-table{width:100%;border-collapse:collapse;min-width:530px;background:#FFFEFA}
+.analytics-table th{padding:10px 11px;background:#F4F0E7;color:#847B6A;text-align:left;font:800 9px Nunito,sans-serif;letter-spacing:.04em}
+.analytics-table td{padding:10px 11px;border-top:1px solid #F0E9DE;color:#4D5F50;font:600 10px Nunito,sans-serif}
+.analytics-table td:first-child{font-weight:800;color:#35563D}
+.analytics-table td:nth-child(2),.analytics-table td:nth-child(3){font-variant-numeric:tabular-nums;text-align:center}
+.analytics-signal{display:inline-flex;align-items:center;padding:4px 7px;border-radius:99px;background:#EEEAE1;color:#82796A;font:800 8px Nunito,sans-serif;white-space:nowrap}
+.analytics-signal.signal-low{background:#F8E6DF;color:#9A4E38}
+.analytics-signal.signal-mid{background:#FFF0D0;color:#8B671E}
+.analytics-signal.signal-high{background:#E5F1E1;color:#3E7445}
+.analytics-recent{margin-top:15px}
+.analytics-recent-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.analytics-recent-heading b{color:#365640;font:700 12px Fredoka,sans-serif}
+.analytics-recent-heading small{color:#999080;font:600 9px Nunito,sans-serif}
+.analytics-recent-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.analytics-event{display:flex;align-items:center;gap:8px;padding:8px 9px;border-radius:11px;background:#FAF7F1;border:1px solid #EEE6DA;min-width:0}
+.analytics-event-icon{width:27px;height:27px;flex:0 0 auto;border-radius:9px;background:#EAF0E5;display:grid;place-items:center}
+.analytics-event-copy{min-width:0;flex:1}
+.analytics-event-copy b{display:block;color:#3D5943;font:700 10px Fredoka,sans-serif}
+.analytics-event-copy small{display:block;color:#928A7C;font:600 8px Nunito,sans-serif}
+.analytics-event-result{font:800 9px Nunito,sans-serif;white-space:nowrap}
+.analytics-event-result.correct{color:#43804B}
+.analytics-event-result.incorrect{color:#B45B45}
+.analytics-empty{padding:13px;border-radius:11px;background:#F8F5EE;color:#898477;font:600 10px/1.5 Nunito,sans-serif}
+@media(max-width:620px){
+ .analytics-summary{gap:6px}
+ .analytics-summary>div{padding:9px 8px}
+ .analytics-summary small{font-size:8px}
+ .analytics-summary b{font-size:19px}
+ .analytics-recent-list{grid-template-columns:1fr}
+ .analytics-intro{font-size:9px}
+}
+@media print{
+ #mode-report .analytics-table-wrap{overflow:visible}
+ #mode-report .analytics-table{min-width:0}
+ #mode-report .analytics-table th,#mode-report .analytics-table td{padding:6px;font-size:8px}
+ #mode-report .analytics-recent-list{grid-template-columns:1fr 1fr}
+}
+
+
+/* =========================================================
+   V2.9.1 — MOBILE-FIRST RESPONSIVE POLISH
+   CSS-only update: keeps existing game logic and PNG assets.
+   ========================================================= */
+html{
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+  scroll-padding-top:12px;
+}
+body{
+  min-width:320px;
+  max-width:100%;
+  overflow-x:hidden;
+}
+img,svg,canvas{max-width:100%}
+.top,main,.mode,.mode>*{min-width:0;box-sizing:border-box}
+main{width:100%}
+button,.tab,.chip,.k-tool,.map-mission{touch-action:manipulation}
+input,select,textarea{font-size:16px}
+
+/* Tablet and smaller laptops */
+@media(max-width:860px){
+  .top{
+    width:100%;
+    padding:10px 12px;
+    gap:8px;
+    align-items:center;
+  }
+  .brand{flex:1 1 145px;min-width:0;margin-right:0}
+  .brand .logo{width:38px;height:38px}
+  .brand h1{font-size:clamp(18px,4vw,23px)}
+  .brand p{font-size:10px}
+  .profile-pill{min-width:0;max-width:42vw;margin-left:auto;padding:5px 8px}
+  .profile-pill b{max-width:88px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sound{width:42px;height:42px;flex:0 0 42px}
+  .tabs{
+    order:5;
+    display:flex;
+    flex:0 0 100%;
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    flex-wrap:nowrap;
+    justify-content:flex-start;
+    gap:5px;
+    overflow-x:auto;
+    overflow-y:hidden;
+    padding:5px;
+    border-radius:15px;
+    scrollbar-width:none;
+    overscroll-behavior-x:contain;
+    -webkit-overflow-scrolling:touch;
+    scroll-snap-type:x proximity;
+  }
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:0 0 auto;
+    min-height:44px;
+    padding:9px 13px;
+    font-size:12px;
+    white-space:nowrap;
+    scroll-snap-align:start;
+  }
+  .tab img{width:19px;height:19px}
+  main{
+    padding:0 12px calc(22px + env(safe-area-inset-bottom));
+  }
+  .mode.active{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:12px;
+  }
+  .mode>*{min-width:0;width:100%}
+  .card{
+    min-width:0;
+    padding:14px;
+    border-radius:19px;
+    box-shadow:0 5px 0 rgba(0,0,0,.10);
+  }
+  .stage{gap:10px}
+  .svgWrap{width:100%;max-width:100%;min-width:0}
+  .pizzaSvg{
+    display:block;
+    width:min(100%,86vw,430px);
+    max-width:100%;
+    height:auto;
+    margin-inline:auto;
+  }
+  .hud{gap:8px 12px;justify-content:space-between}
+  .hud>div{min-width:0}
+  .hudL{font-size:10px}
+  .hud b{font-size:22px}
+  .hearts{margin-left:auto}
+  .hearts svg{width:22px;height:22px}
+  .bigFrac{font-size:clamp(38px,9vw,50px)}
+  .fracBox{gap:12px;padding:12px 13px}
+  .fracLegend{font-size:11px;line-height:1.4}
+  .chips{gap:7px;margin-bottom:13px}
+  .chip{min-width:44px;height:44px;font-size:16px}
+  .panel h2{font-size:24px;line-height:1.12}
+  .lead{font-size:14px;line-height:1.5;margin-bottom:13px}
+  .hint{font-size:12px;line-height:1.45}
+  .btn{min-height:44px;padding:10px 15px;font-size:15px}
+  .btn.big{min-height:50px;padding:12px 20px;font-size:20px}
+  .actions{gap:8px}
+  .actions .btn{flex:1 1 auto}
+  .home-shell{grid-template-columns:minmax(0,1fr);gap:12px}
+  .home-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .home-hero{min-width:0}
+  .mode-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .mode-card{min-width:0;min-height:150px;padding:15px}
+  .mode-card h3{font-size:18px}
+  .home-bottom{grid-template-columns:minmax(0,1fr)}
+  .rush-layout{grid-template-columns:minmax(0,1fr);gap:12px}
+  .rush-main,.rush-side{min-width:0;width:100%}
+  .rush-side{position:relative;top:auto;padding:14px}
+  .rush-side .rush-rule-list{grid-template-columns:minmax(0,1fr)}
+  .rush-engine-wrap{
+    width:100%;
+    min-width:0;
+    min-height:clamp(220px,62vw,360px);
+    overflow:hidden;
+  }
+  #rushGame,#rushFallback{width:100%;max-width:100%;min-width:0;overflow:hidden}
+  #rushGame canvas,#rushGame svg,#rushFallback .pizzaSvg{
+    display:block;
+    max-width:100%!important;
+    height:auto!important;
+    margin-inline:auto;
+  }
+  .kitchen-layout{grid-template-columns:minmax(0,1fr);gap:12px}
+  .kitchen-main,.kitchen-panel{min-width:0;width:100%}
+  .kitchen-pizza-wrap{
+    width:100%;
+    max-width:460px;
+    min-height:0;
+    aspect-ratio:1;
+    margin-inline:auto;
+  }
+  .kitchen-pizza-svg{display:block;width:100%;height:auto;max-width:100%}
+  .kitchen-tool-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .k-tool{min-width:0;min-height:62px;padding:8px}
+  .kitchen-next-btn{grid-column:1/-1}
+  .kitchen-topping-shelf,.topping-shelf{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .kitchen-panel .panel-mascot{
+    top:9px;right:9px;bottom:auto;
+    width:54px;height:64px;
+  }
+  .kitchen-panel .coach-bubble{margin-right:58px}
+  .tool-shelf-items{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .tray{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .src{min-width:0;padding:8px 5px}
+  .src svg{width:min(70px,100%);height:auto;aspect-ratio:1}
+  .report-wrap,.adventure-wrap{min-width:0;width:100%}
+  .report-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* Phones */
+@media(max-width:560px){
+  .top{padding:9px 10px;gap:7px}
+  .brand{flex:1 1 125px;gap:7px}
+  .brand .logo{width:34px;height:34px}
+  .brand h1{font-size:18px;line-height:1.05}
+  .brand p{font-size:9px;margin-top:2px}
+  .profile-pill{max-width:38vw;padding:4px 7px}
+  .profile-pill b{max-width:65px;font-size:11px}
+  .profile-pill small{font-size:9px}
+  .sound{width:38px;height:38px;flex-basis:38px}
+  .tabs{gap:4px;padding:4px;border-radius:13px}
+  .tab{min-height:42px;padding:8px 10px;font-size:11px;gap:4px}
+  .tab img{width:17px;height:17px}
+  main{padding-left:10px;padding-right:10px}
+  .mode.active{gap:10px}
+  .card{padding:12px;border-radius:17px}
+  .stage{padding:12px}
+  .pizzaSvg{width:min(100%,88vw,400px)}
+  .hud{gap:7px 9px}
+  .hudL{font-size:9px;letter-spacing:.04em}
+  .hud b{font-size:20px}
+  .hearts svg{width:20px;height:20px}
+  .fracBox{align-items:center;gap:9px;padding:11px}
+  .bigFrac{font-size:clamp(36px,10vw,46px)}
+  .fracLegend{font-size:10px}
+  .panel h2{font-size:22px}
+  .lead{font-size:13px}
+  .btn{font-size:14px;padding:10px 12px;border-radius:13px}
+  .btn.big{width:100%;min-height:49px;font-size:19px;padding:11px 15px}
+  .actions{display:flex;flex-wrap:wrap}
+  .actions .btn{flex:1 1 calc(50% - 8px);min-width:0}
+  .home-hero{
+    display:block;
+    min-height:0;
+    padding:19px 17px 128px;
+    border-radius:20px;
+  }
+  .hero-copy{max-width:100%;padding-right:0}
+  .hero-copy h2{font-size:clamp(27px,8vw,34px);margin:10px 0 8px}
+  .hero-copy p{max-width:100%;font-size:13px;line-height:1.45}
+  .hero-art{
+    position:absolute;
+    right:8px;bottom:-2px;
+    width:118px;height:126px;
+    opacity:1;
+    pointer-events:none;
+  }
+  .hero-pizza{width:100px;height:100px}
+  .hero-pizza-img{width:104px;height:104px}
+  .hero-mascot{width:88px;height:106px;right:0;bottom:-7px;opacity:1}
+  .hero-name{max-width:100%;gap:6px}
+  .hero-name input{min-width:0;width:100%;font-size:16px;min-height:44px}
+  .hero-actions{position:relative;z-index:2;max-width:100%}
+  .home-side{grid-template-columns:minmax(0,1fr)}
+  .stat-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .mode-cards{grid-template-columns:minmax(0,1fr);gap:9px}
+  .mode-card{min-height:116px;padding:13px;gap:7px}
+  .mode-card p{font-size:12px}
+  .mode-icon{width:44px;height:44px}
+  .home-section-head{align-items:flex-start;flex-direction:column;gap:5px}
+  .avatar-options{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .avatar-option{min-width:0;font-size:22px}
+  .saveRow{align-items:stretch;flex-direction:column}
+  .saveRow .fld{width:100%}
+  .saveRow .btn{width:100%}
+
+  /* Keep the panda guide and the pizza together in the slicing activity. */
+  #mode-cut .stage{padding:10px;gap:8px}
+  #mode-cut .cut-mobile-guide{width:100%;gap:7px;padding:6px 7px}
+  #mode-cut .cut-mobile-guide img{width:46px;height:46px;flex-basis:46px}
+  #mode-cut .cut-mobile-message{font-size:10px;line-height:1.3;padding:8px}
+  #mode-cut .stage .hud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center}
+  #mode-cut .stage .hud>div{min-width:0}
+  #mode-cut .stage .hud b{font-size:18px;overflow-wrap:anywhere}
+  #mode-cut .stage .hud .nameB{font-size:12px}
+  #mode-cut .svgWrap{width:100%;max-width:100%}
+  #mode-cut #cutSvg{width:min(100%,88vw,390px);height:auto}
+  #mode-cut #cutBtn,#mode-cut #pauseBtn{min-height:48px}
+  #mode-cut .cut-panel .panel-mascot{display:none!important}
+  #mode-cut .cut-panel .actions{padding-right:0}
+
+  /* Learning panel mascot becomes an inline companion instead of a distant corner decoration. */
+  .learn-panel .panel-mascot{
+    position:static;
+    float:left;
+    width:55px;height:65px;
+    margin:0 8px 5px 0;
+    opacity:1;
+  }
+  .learn-panel .coach-bubble{min-height:58px;width:auto;margin:0 0 10px}
+  .learn-panel .actions{clear:both;padding-right:0}
+  .learn-panel h2{clear:both}
+
+  /* Drag mode: compact fraction tray and touch-friendly controls. */
+  .drag-panel .panel-mascot{
+    position:static;
+    float:right;
+    width:52px;height:62px;
+    margin:0 0 5px 8px;
+    opacity:1;
+  }
+  .drag-panel .coach-bubble{min-height:56px;width:auto;margin:0 0 9px}
+  .drag-panel h2,.drag-panel>.lead{padding-right:0}
+  .drag-panel .actions{clear:both;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .drag-panel .actions .btn{width:100%;min-width:0}
+  .drag-panel #dNextBtn{grid-column:1/-1}
+  .tray{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .src .nm{font-size:10px}
+  .src .fr{font-size:17px}
+  .topping-shelf{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .topping-shelf img{width:38px;height:38px}
+
+  /* Rush play area */
+  .rush-layout{gap:10px}
+  .rush-main{padding:11px}
+  .rush-hud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:10px}
+  .rush-stat{min-width:0}
+  .rush-stat span{font-size:8px}
+  .rush-stat b{font-size:19px}
+  .rush-hearts{margin:0;font-size:16px;letter-spacing:0;align-self:center}
+  .rush-customer-row{gap:8px;padding:8px;margin-bottom:9px}
+  .rush-customer-avatar{width:43px;height:43px;font-size:26px}
+  .rush-customer-copy{min-width:0}
+  .rush-customer-copy b{font-size:14px}
+  .rush-customer-copy span{font-size:10px;line-height:1.3}
+  .rush-next-customer{min-width:42px}
+  .rush-next-customer b{width:34px;height:34px}
+  .rush-order-banner{gap:8px;padding:9px 10px}
+  .rush-order-banner p{font-size:12px;line-height:1.35}
+  .rush-order-frac{flex:0 0 auto}
+  .rush-engine-wrap{min-height:clamp(210px,68vw,300px)}
+  .rush-side{padding:12px}
+  .rush-side .rush-mascot{width:55px;height:64px;right:8px;top:8px}
+  .rush-side{padding-top:68px}
+  .rush-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr);gap:8px}
+  .rush-actions .btn.big{width:100%;font-size:15px;padding:10px 8px!important}
+  .rush-actions .btn{min-width:0}
+  .rush-hint{font-size:11px}
+
+  /* Kitchen: pizza, order and tools fit the phone width. */
+  .kitchen-order-strip{display:grid;grid-template-columns:44px minmax(0,1fr) 34px;gap:7px;padding:8px}
+  .kitchen-customer{width:42px;height:42px;padding:2px}
+  .kitchen-order-copy b{font-size:13px;line-height:1.25}
+  .kitchen-order-copy small{font-size:9px;line-height:1.3}
+  .kitchen-kicker{font-size:8px;letter-spacing:.04em}
+  .kitchen-order-fraction{min-width:30px;font-size:18px}
+  .kitchen-order-fraction i{width:25px;height:2px}
+  .kitchen-pizza-wrap{width:min(100%,88vw);max-width:390px}
+  .kitchen-progress-row{font-size:10px;line-height:1.4}
+  .kitchen-stepper{gap:3px;padding:8px 5px}
+  .kitchen-step{gap:3px}
+  .kitchen-step span{width:22px;height:22px;font-size:10px}
+  .kitchen-step b{font-size:8px}
+  .kitchen-stepper>i{max-width:12px}
+  .kitchen-tool-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .k-tool{min-height:62px;padding:7px 5px;gap:5px}
+  .k-tool img{width:33px;height:33px}
+  .k-tool span b{font-size:10px}
+  .k-tool span small{font-size:8px}
+  .kitchen-panel .panel-mascot{width:48px;height:58px;top:8px;right:7px;bottom:auto}
+  .kitchen-panel .coach-bubble{margin-right:53px;min-height:56px}
+  .kitchen-panel-actions{padding-right:0!important}
+  .kitchen-panel-actions .btn{width:100%}
+  .kitchen-difficulty{padding:8px}
+  .k-diff-btn{font-size:10px;padding:7px 3px}
+
+  /* Dashboard and map */
+  .report-heading h2{font-size:24px}
+  .report-kpis{gap:7px}
+  .report-kpi{min-width:0;padding:9px 7px}
+  .report-kpi b{font-size:19px}
+  .report-kpi small{font-size:8px}
+  .report-badge-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .analytics-summary{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .analytics-table-wrap{max-width:100%;overflow-x:auto}
+  .adventure-hero{align-items:flex-start}
+  .adventure-copy{min-width:0}
+  .adventure-mascot{flex-basis:66px;height:86px}
+  .adventure-mascot img{width:72px;height:72px}
+  .adventure-speech{display:none}
+  .map-mission{grid-template-columns:32px minmax(0,1fr) auto}
+  .mission-copy small{font-size:8px}
+  .overlay{padding:10px}
+  .ovCard{
+    width:min(100%,440px);
+    max-width:100%;
+    max-height:calc(100vh - 20px);
+    max-height:calc(100dvh - 20px);
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    padding:17px 14px;
+    border-radius:19px;
+  }
+  .ovCard h2{font-size:23px}
+  .ovP{font-size:12px;line-height:1.45}
+}
+
+/* Very narrow phones */
+@media(max-width:380px){
+  .brand h1{font-size:16px}
+  .brand p{display:none}
+  .profile-pill{max-width:35vw}
+  .profile-pill b{max-width:55px}
+  .tab{padding:8px 9px;font-size:10px}
+  main{padding-left:8px;padding-right:8px}
+  .card{padding:10px;border-radius:15px}
+  .home-hero{padding-left:14px;padding-right:14px}
+  .hero-copy h2{font-size:26px}
+  #mode-cut .stage .hud{gap:6px}
+  #mode-cut .stage .hud b{font-size:16px}
+  .kitchen-order-strip{grid-template-columns:38px minmax(0,1fr) 30px}
+  .kitchen-customer{width:37px;height:37px}
+  .kitchen-order-copy b{font-size:12px}
+  .kitchen-step b{font-size:7px}
+  .rush-stat b{font-size:17px}
+  .rush-actions{grid-template-columns:1fr}
+  .rush-actions .btn.ghost{width:100%}
+}
+
+/* Short landscape phones: preserve the play area and keep overlays scrollable. */
+@media(max-width:860px) and (orientation:landscape) and (max-height:520px){
+  .top{padding-top:6px;padding-bottom:6px}
+  .brand .logo{width:30px;height:30px}
+  .tabs{max-height:48px}
+  main{padding-bottom:14px}
+  .home-hero{min-height:0}
+  .overlay .ovCard{max-height:calc(100vh - 14px);max-height:calc(100dvh - 14px)}
+}
+
+
+/* =========================================================
+   V2.9.2 — MOBILE PLAY WORKSPACE
+   Keep target, pieces/toppings and primary actions together.
+   ========================================================= */
+.mobile-play-dock{display:none}
+.mobile-dock-title{font:800 12px Fredoka,sans-serif;color:#31553D}
+.mobile-dock-subtitle{font:600 9px/1.35 Nunito,sans-serif;color:#7D8478;margin-top:2px}
+
+@media(max-width:700px){
+  /* SUSUN PESANAN: pizza -> tray -> actions, all in one play column. */
+  #mode-drag .stage{gap:7px;padding:10px}
+  #mode-drag .hud{margin-bottom:0}
+  #mode-drag .svgWrap{margin:0 auto;width:100%;max-width:100%;display:flex;justify-content:center}
+  #mode-drag #plateSvg{width:min(100%,76vw,300px);height:auto;max-height:300px}
+  #mode-drag .plate-reference{display:none}
+  #mode-drag .sumLine{margin:0;padding:5px 8px;font-size:11px;min-height:26px}
+  #mode-drag .drag-desktop-hint{display:none}
+  #dragMobileDock.is-active{
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+    width:100%;
+    min-width:0;
+    margin:0;
+    padding:9px;
+    border-radius:15px;
+    border:1px solid #E8DDCB;
+    background:#FFF9EF;
+    box-shadow:0 3px 0 rgba(0,0,0,.06);
+  }
+  #dragMobileDock .tray{
+    display:flex;
+    flex-wrap:nowrap;
+    gap:7px;
+    width:100%;
+    min-width:0;
+    max-width:100%;
+    overflow-x:auto;
+    overflow-y:hidden;
+    padding:5px 2px 8px;
+    margin:0;
+    scrollbar-width:thin;
+    overscroll-behavior-x:contain;
+    -webkit-overflow-scrolling:touch;
+    scroll-snap-type:x proximity;
+  }
+  #dragMobileDock .src{
+    flex:0 0 76px;
+    min-width:76px;
+    width:76px;
+    padding:6px 4px;
+    border-radius:12px;
+    scroll-snap-align:start;
+    touch-action:pan-x;
+  }
+  #dragMobileDock .src svg{width:48px;height:48px;flex:0 0 auto}
+  #dragMobileDock .src .fr{font-size:15px;line-height:1.05}
+  #dragMobileDock .src .nm{font-size:8px;line-height:1.2}
+  #dragMobileDock #dragExplain{margin:0;font-size:10px;line-height:1.35}
+  #dragMobileDock .actions{
+    display:grid;
+    grid-template-columns:1fr 1.2fr;
+    gap:7px;
+    width:100%;
+    margin:0;
+  }
+  #dragMobileDock .actions .btn{
+    min-width:0;
+    min-height:43px;
+    width:100%;
+    margin:0;
+    padding:8px 9px;
+    font-size:12px;
+  }
+  #dragMobileDock #dNextBtn{grid-column:1/-1}
+  #mode-drag .mobile-secondary-panel .topping-shelf,
+  #mode-drag .mobile-secondary-panel .shelf-note,
+  #mode-drag .mobile-secondary-panel .slice-pair-art,
+  #mode-drag .mobile-secondary-panel .lead{display:none}
+  #mode-drag .drag-panel{padding:11px}
+  #mode-drag .drag-panel h2{font-size:18px;margin:2px 0 5px}
+  #mode-drag .drag-panel .coach-bubble{margin-bottom:6px;min-height:45px}
+  #mode-drag .drag-panel .panel-mascot{width:42px;height:50px}
+  #mode-drag .saveRow{margin-top:5px}
+  #mode-drag .saveRow .fld input{min-height:40px}
+
+  /* DAPUR KREATIF: toppings are docked directly under the pizza. */
+  #mode-kitchen .kitchen-main{gap:7px;padding:10px}
+  #mode-kitchen .kitchen-order-strip{margin:0}
+  #mode-kitchen .kitchen-pizza-wrap{
+    width:min(100%,76vw,300px);
+    max-width:300px;
+    min-height:0;
+    aspect-ratio:1;
+    margin:0 auto;
+  }
+  #mode-kitchen #kitchenSvg{width:100%;height:100%;display:block}
+  #mode-kitchen .kitchen-progress-row{font-size:9px;gap:5px;margin:0}
+  #mode-kitchen .kitchen-stepper{margin:0;padding:5px 3px}
+  #mode-kitchen .kitchen-step b{font-size:8px}
+  #kitchenMobileDock.is-active{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    width:100%;
+    min-width:0;
+    padding:9px;
+    margin:0;
+    border:1px solid #E8DDCB;
+    border-radius:15px;
+    background:#FFF9EF;
+    box-shadow:0 3px 0 rgba(0,0,0,.06);
+  }
+  #mode-kitchen:not([data-k-phase="topping"]) #kitchenMobileDock{display:none}
+  #kitchenMobileDock .label-sm{font:800 11px Fredoka,sans-serif;color:#31553D;margin:0}
+  #kitchenMobileDock .kitchen-topping-shelf{
+    display:grid;
+    grid-template-columns:repeat(6,minmax(0,1fr));
+    gap:5px;
+    width:100%;
+    margin:0;
+    padding:0;
+  }
+  #kitchenMobileDock .k-topper{
+    min-width:0;
+    min-height:58px;
+    padding:4px 2px;
+    border-radius:10px;
+    gap:2px;
+  }
+  #kitchenMobileDock .k-topper img{width:32px;height:32px;object-fit:contain}
+  #kitchenMobileDock .k-topper b{font-size:7px;line-height:1.1}
+  #kitchenMobileDock .kitchen-drag-hint{margin:0;font-size:9px;line-height:1.3}
+  #kitchenMobileDock .kitchen-feedback{margin:0;padding:7px 8px;font-size:9px;line-height:1.35}
+  #mode-kitchen .kitchen-tool-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0}
+  #mode-kitchen .kitchen-tool-actions .k-tool{min-width:0;min-height:54px;padding:6px 5px}
+  #mode-kitchen .kitchen-tool-actions .k-tool img{width:29px;height:29px}
+  #mode-kitchen .kitchen-tool-actions .k-tool span b{font-size:9px}
+  #mode-kitchen .kitchen-tool-actions .k-tool span small{font-size:7px}
+  #mode-kitchen #kServeBtn{grid-column:1/-1;min-height:46px}
+  #mode-kitchen[data-k-phase="topping"] #kPrepareBtn,#mode-kitchen[data-k-phase="topping"] #kCutBtn{display:none}
+  #mode-kitchen[data-k-phase="served"] #kPrepareBtn,#mode-kitchen[data-k-phase="served"] #kCutBtn,#mode-kitchen[data-k-phase="served"] #kServeBtn{display:none}
+  #mode-kitchen .kitchen-next-btn{grid-column:1/-1}
+  #mode-kitchen .kitchen-main>.hint{display:none}
+  #mode-kitchen .kitchen-panel{padding:10px}
+  #mode-kitchen .kitchen-panel h2{font-size:18px;margin:4px 0}
+  #mode-kitchen .kitchen-panel>.lead{font-size:10px;margin:0 0 7px}
+  #mode-kitchen .kitchen-fraction-card{padding:8px;margin:6px 0}
+  #mode-kitchen .kitchen-difficulty{padding:7px;margin:6px 0}
+  #mode-kitchen .kitchen-collection{margin-top:8px}
+}
+
+@media(max-width:420px){
+  #mode-drag #plateSvg{width:min(100%,72vw,270px);max-height:270px}
+  #dragMobileDock .src{flex-basis:69px;min-width:69px;width:69px}
+  #dragMobileDock .src svg{width:43px;height:43px}
+  #mode-kitchen .kitchen-pizza-wrap{width:min(100%,72vw,270px);max-width:270px}
+  #kitchenMobileDock .kitchen-topping-shelf{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #kitchenMobileDock .k-topper{min-height:53px}
+  #kitchenMobileDock .k-topper img{width:29px;height:29px}
+}
+
+/* Desktop restores the original two-column stage/panel composition. */
+@media(min-width:701px){
+  #dragMobileDock,#kitchenMobileDock{display:none!important}
+}
+
 </style>
 </head>
  <body>
@@ -860,6 +1706,8 @@ img{max-width:100%}
     <button class="tab" data-mode="drag"><img src="assets/icons/puzzle-order.png" alt="">Susun Pesanan</button>
     <button class="tab" data-mode="kitchen"><span aria-hidden="true">👩‍🍳</span>Dapur Kreatif</button>
     <button class="tab" data-mode="rush"><img src="assets/icons/rush-mode.png" alt="">Pizza Rush</button>
+    <button class="tab" data-mode="map"><span aria-hidden="true">🗺️</span>Peta Koki</button>
+    <button class="tab" data-mode="report"><span aria-hidden="true">📊</span>Laporan Belajar</button>
     <button class="tab" data-mode="board"><img src="assets/icons/trophy.png" alt="">Papan Skor</button>
    </nav>
    <button id="soundBtn" class="sound" aria-label="Aktifkan atau matikan suara" title="Suara permainan">
@@ -884,7 +1732,7 @@ img{max-width:100%}
          <input id="homeName" maxlength="20" placeholder="Tulis nama panggilanmu" autocomplete="nickname">
          <button class="btn" id="saveHomeName" type="button">Simpan</button>
         </label>
-        <button class="btn big" type="button" data-open-mode="learn"><img class="btn-icon" src="assets/icons/play.png" alt="">Mulai belajar <span aria-hidden="true">→</span></button>
+        <div class="hero-actions"><button class="btn big" type="button" data-open-mode="learn"><img class="btn-icon" src="assets/icons/play.png" alt="">Mulai belajar <span aria-hidden="true">→</span></button><button class="btn ghost map-home-btn" type="button" data-open-mode="map">🗺️ Peta Koki</button></div>
        </div>
        <div class="hero-art" aria-hidden="true"><span class="hero-spark s1">✨</span><span class="hero-spark s2">⭐</span><span class="hero-spark s3">🍃</span><img class="hero-pizza-img" src="assets/pizza/pizza-whole.png" alt="Pizza utuh ilustrasi"><img class="hero-mascot" src="assets/mascot/panda-wave.png" alt="Panda koki Pizza Pecahan"></div>
       </div>
@@ -981,6 +1829,10 @@ img{max-width:100%}
        <span class="hudL">Koki</span><b id="cName" class="nameB">-</b>
       </div>
       <div id="cHearts" class="hearts"></div>
+     </div>
+     <div class="cut-mobile-guide" aria-label="Petunjuk Panda Chef">
+      <img src="assets/mascot/panda-thinking.png" alt="Panda Chef memberi petunjuk mengiris pizza">
+      <div class="cut-mobile-message" id="cutMobilePandaLine" aria-live="polite">Potong tepat di garis agar semua bagian sama besar.</div>
      </div>
      <div class="timer" id="timerWrap" hidden>
       <svg viewBox="0 0 24 24" width="22" height="22">
@@ -1093,7 +1945,8 @@ img{max-width:100%}
      </div>
      <div class="plate-reference"><img src="assets/pizza/pizza-on-plate.png" alt="Pizza di atas piring"><span>Lengkapi piring sesuai pecahan pesanan.</span></div>
      <div id="sumLine" class="sumLine">Piring masih kosong</div>
-     <p class="hint">Ketuk potongan di piring untuk mengambilnya kembali</p>
+     <div class="mobile-play-dock drag-mobile-dock" id="dragMobileDock" aria-label="Area susun pesanan mobile"><div class="mobile-dock-title">🍕 Pilih potongan untuk piring</div><div class="mobile-dock-subtitle">Ketuk potongan untuk menambahkan. Ketuk irisan di pizza untuk mengambilnya kembali.</div></div>
+     <p class="hint drag-desktop-hint">Ketuk potongan di piring untuk mengambilnya kembali</p>
     </div>
     <div class="panel card drag-panel">
      <img class="panel-mascot" src="assets/mascot/panda-neutral.png" alt="Panda koki siap membantu">
@@ -1143,6 +1996,7 @@ img{max-width:100%}
       <i aria-hidden="true"></i>
       <div class="kitchen-step" data-k-step="served"><span>★</span><b>Sajikan</b></div>
      </div>
+     <div class="mobile-play-dock kitchen-mobile-dock" id="kitchenMobileDock" aria-label="Area topping mobile"><div class="mobile-dock-title">🧀 Pilih topping dan ketuk irisan pizza</div><div class="mobile-dock-subtitle">Pilih bahan yang diminta pelanggan, lalu ketuk bagian pizza.</div></div>
      <div class="kitchen-tool-actions" aria-label="Peralatan koki interaktif">
       <button class="k-tool" id="kPrepareBtn" type="button"><img src="assets/ingredients/rolling-pin.png" alt=""><span><b>1. Pipihkan</b><small>Penggilas adonan</small></span></button>
       <button class="k-tool" id="kCutBtn" type="button" disabled><img src="assets/ingredients/pizza-cutter.png" alt=""><span><b>2. Potong</b><small>Pembagi pizza</small></span></button>
@@ -1195,7 +2049,7 @@ img{max-width:100%}
      <img class="kitchen-counter-mini" src="assets/kitchen/kitchen-counter.png" alt="Ilustrasi meja dapur koki">
     </div>
    </section>
-   <!-- PIZZA RUSH V2.1 -->
+   <!-- PIZZA RUSH V2.1 · PANDA REACTIONS V2.5 -->
    <section class="mode" id="mode-rush">
     <div class="rush-layout">
      <div class="card rush-main">
@@ -1280,6 +2134,171 @@ img{max-width:100%}
      </aside>
     </div>
    </section>
+
+   <!-- PETUALANGAN KOKI V2.6 -->
+   <section class="mode adventure-mode" id="mode-map" aria-labelledby="mapTitle">
+    <div class="adventure-wrap">
+     <div class="adventure-hero card">
+      <div class="adventure-copy">
+       <span class="eyebrow">🗺️ PETUALANGAN PIZZA PECAHAN</span>
+       <h2 id="mapTitle">Peta Perjalanan Koki</h2>
+       <p>Ikuti jejak Panda Chef, selesaikan misi pecahan, dan buka wilayah baru. Semua permainan lama tetap bisa dibuka dari menu utama.</p>
+       <div class="adventure-progress">
+        <div class="adventure-progress-top"><b id="mapProgressLabel">0 dari 6 misi selesai</b><span id="mapProgressPct">0%</span></div>
+        <div class="adventure-track" id="mapProgressTrack" role="progressbar" aria-label="Progres petualangan" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><span id="mapProgressFill"></span></div>
+       </div>
+       <p class="adventure-hint" id="mapNotice" aria-live="polite">Pilih misi pertama untuk memulai petualanganmu!</p>
+      </div>
+      <div class="adventure-mascot">
+       <img src="assets/mascot/panda-wave.png" alt="Panda Chef mengajak berpetualang">
+       <div class="adventure-speech">Ayo, Koki! Kita jelajahi dunia pizza!</div>
+      </div>
+     </div>
+
+     <div class="adventure-worlds" id="adventureWorlds">
+      <article class="adventure-world world-starter" data-world="starter">
+       <div class="world-heading">
+        <span class="world-emblem">🍃</span>
+        <div><small>WILAYAH 01</small><h3>Dapur Pemula</h3><p>Kenali pecahan dan kuasai potongan pertamamu.</p></div>
+        <span class="world-state" id="worldStateStarter">TERBUKA</span>
+       </div>
+       <div class="world-route">
+        <button class="map-mission" type="button" data-mission="learn">
+         <span class="mission-icon">📖</span><span class="mission-copy"><b>Kenali Pecahan</b><small>Amati pizza dan pilih bagian yang diambil.</small></span><span class="mission-status" id="missionStatusLearn">MULAI</span>
+        </button>
+        <div class="route-link"></div>
+        <button class="map-mission" type="button" data-mission="cut">
+         <span class="mission-icon">🔪</span><span class="mission-copy"><b>Iris Pizza Pertama</b><small>Belah pizza menjadi bagian yang sama besar.</small></span><span class="mission-status" id="missionStatusCut">TERKUNCI</span>
+        </button>
+       </div>
+      </article>
+
+      <article class="adventure-world world-city" data-world="city">
+       <div class="world-heading">
+        <span class="world-emblem">🏘️</span>
+        <div><small>WILAYAH 02</small><h3>Kota Pizza</h3><p>Layani pelanggan dan cocokkan pecahan pesanan.</p></div>
+        <span class="world-state locked" id="worldStateCity">TERKUNCI</span>
+       </div>
+       <div class="world-route">
+        <button class="map-mission" type="button" data-mission="drag">
+         <span class="mission-icon">🧩</span><span class="mission-copy"><b>Susun Pesanan</b><small>Gabungkan potongan untuk memenuhi pesanan.</small></span><span class="mission-status" id="missionStatusDrag">TERKUNCI</span>
+        </button>
+        <div class="route-link"></div>
+        <button class="map-mission" type="button" data-mission="rush">
+         <span class="mission-icon">⚡</span><span class="mission-copy"><b>Pelayan Kilat</b><small>Layani pelanggan dengan cepat dan tepat.</small></span><span class="mission-status" id="missionStatusRush">TERKUNCI</span>
+        </button>
+       </div>
+      </article>
+
+      <article class="adventure-world world-academy">
+       <div class="world-heading">
+        <span class="world-emblem">🏰</span>
+        <div><small>WILAYAH 03</small><h3>Akademi Koki</h3><p>Buat resep sendiri dan jadilah koki pecahan.</p></div>
+        <span class="world-state locked" id="worldStateAcademy">TERKUNCI</span>
+       </div>
+       <div class="world-route">
+        <button class="map-mission" type="button" data-mission="kitchen">
+         <span class="mission-icon">👩‍🍳</span><span class="mission-copy"><b>Dapur Kreatif</b><small>Penuhi pesanan topping sesuai pecahan.</small></span><span class="mission-status" id="missionStatusKitchen">TERKUNCI</span>
+        </button>
+        <div class="route-link"></div>
+        <button class="map-mission" type="button" data-mission="master">
+         <span class="mission-icon">🏆</span><span class="mission-copy"><b>Master Dapur</b><small>Selesaikan tiga pesanan untuk lulus akademi.</small></span><span class="mission-status" id="missionStatusMaster">TERKUNCI</span>
+        </button>
+       </div>
+      </article>
+     </div>
+     <div class="adventure-footer">
+      <div class="adventure-tip"><span>💡</span><div><b>Tips Panda Chef</b><p id="mapTip">Satu pizza utuh bisa dibagi menjadi beberapa bagian yang sama besar.</p></div></div>
+      <button class="btn ghost" type="button" data-open-mode="home">← Kembali ke Beranda</button>
+     </div>
+    </div>
+   </section>
+
+
+   <!-- LAPORAN BELAJAR V2.8 -->
+   <section class="mode" id="mode-report" aria-labelledby="reportTitle">
+    <div class="report-wrap">
+     <div class="report-heading">
+      <div>
+       <span class="eyebrow">📊 RINGKASAN UNTUK ORANG TUA &amp; GURU</span>
+       <h2 id="reportTitle">Laporan Perjalanan Belajar</h2>
+       <p>Ringkasan aktivitas permainan dan pencapaian yang tersimpan pada perangkat ini.</p>
+      </div>
+      <div class="report-actions">
+       <button class="btn" id="reportPrintBtn" type="button">🖨️ Cetak / Simpan PDF</button>
+       <button class="btn ghost" type="button" data-open-mode="home">← Beranda</button>
+      </div>
+     </div>
+
+     <div class="report-profile card">
+      <div class="report-avatar" id="reportAvatar">👩‍🍳</div>
+      <div class="report-profile-copy">
+       <small>PEMAIN</small>
+       <h3 id="reportPlayerName">Koki Hebat</h3>
+       <p id="reportGeneratedAt">Laporan dibuat hari ini</p>
+      </div>
+      <div class="report-level">
+       <span>LEVEL</span><b id="reportLevel">1</b><small id="reportXp">0 XP</small>
+      </div>
+     </div>
+
+     <div class="report-kpis">
+      <article class="report-kpi"><span class="kpi-icon">⭐</span><small>Total XP</small><b id="reportTotalXp">0</b><em>Poin pengalaman</em></article>
+      <article class="report-kpi"><span class="kpi-icon">🎮</span><small>Permainan selesai</small><b id="reportGames">0</b><em>Aktivitas tercatat</em></article>
+      <article class="report-kpi"><span class="kpi-icon">🏅</span><small>Badge diperoleh</small><b id="reportBadges">0</b><em>Dari 10 pencapaian</em></article>
+      <article class="report-kpi"><span class="kpi-icon">🍕</span><small>Pesanan dapur</small><b id="reportOrders">0</b><em>Pesanan berhasil</em></article>
+     </div>
+
+     <div class="report-columns">
+      <section class="report-panel card">
+       <div class="report-panel-heading"><div><small>AKTIVITAS PER MODUL</small><h3>Jejak Belajar</h3></div><span>📚</span></div>
+       <div class="report-activity-list" id="reportActivityList"></div>
+       <p class="report-footnote">Jumlah di atas menunjukkan aktivitas yang tercatat, bukan nilai penguasaan atau persentase jawaban benar.</p>
+      </section>
+      <section class="report-panel card">
+       <div class="report-panel-heading"><div><small>LANGKAH BERIKUTNYA</small><h3>Saran Pendampingan</h3></div><span>💡</span></div>
+       <div class="report-recommendations" id="reportRecommendations"></div>
+       <p class="report-footnote">Gunakan saran sebagai panduan latihan. Amati cara anak menjelaskan alasan jawabannya, bukan hanya hasil akhirnya.</p>
+      </section>
+     </div>
+
+
+     <section class="report-panel card report-learning-analytics">
+      <div class="report-panel-heading">
+       <div><small>HASIL SAAT JAWABAN DIPERIKSA</small><h3>Indikator Latihan Pecahan</h3></div>
+       <span>🧠</span>
+      </div>
+      <p class="analytics-intro">Catatan ini merangkum percobaan yang diperiksa oleh permainan. Persentase menunjukkan ketepatan pada percobaan tercatat, bukan diagnosis atau bukti penguasaan konsep.</p>
+      <div class="analytics-summary">
+       <div><small>Total percobaan</small><b id="analyticsAttempts">0</b></div>
+       <div><small>Jawaban benar</small><b id="analyticsCorrect">0</b></div>
+       <div><small>Ketepatan tercatat</small><b id="analyticsAccuracy">—</b></div>
+      </div>
+      <div class="analytics-table-wrap">
+       <table class="analytics-table">
+        <thead><tr><th>Aspek yang dilatih</th><th>Percobaan</th><th>Benar</th><th>Indikator</th></tr></thead>
+        <tbody id="analyticsRows"></tbody>
+       </table>
+      </div>
+      <div class="analytics-recent">
+       <div class="analytics-recent-heading"><b>Aktivitas evaluasi terbaru</b><small id="analyticsRecentCount">Belum ada catatan</small></div>
+       <div id="analyticsRecentList" class="analytics-recent-list"></div>
+      </div>
+      <p class="report-footnote">Catatan dimulai setelah V2.9 dipasang. Riwayat lama tidak dapat direkonstruksi karena versi sebelumnya hanya menyimpan jumlah permainan dan XP, bukan jawaban per percobaan. Maksimal 150 catatan terbaru disimpan di browser ini.</p>
+     </section>
+
+     <section class="report-panel card report-achievements">
+      <div class="report-panel-heading"><div><small>APRESIASI USAHA</small><h3>Koleksi Pencapaian</h3></div><span>🏆</span></div>
+      <div class="report-badge-grid" id="reportBadgeGrid"></div>
+     </section>
+
+     <div class="report-privacy">
+      <span>🔒</span>
+      <p><b>Catatan privasi dan batas laporan.</b> Ringkasan ini membaca profil permainan dari penyimpanan lokal browser pada perangkat yang digunakan. Data tidak disinkronkan otomatis ke perangkat lain. V2.9 mulai mencatat hasil pada saat anak menekan tombol periksa atau sajikan. Catatan ini menggambarkan respons pada percobaan yang tercatat, bukan diagnosis atau bukti penguasaan kompetensi. Riwayat dibatasi hingga 150 evaluasi terbaru.</p>
+     </div>
+    </div>
+   </section>
+
    <!-- PAPAN SKOR -->
    <section class="mode" id="mode-board">
     <div class="card boardCard">
@@ -1405,6 +2424,48 @@ function celebrate(node){
 
 /* ---------- tabs ---------- */
 let mode='home';
+/* Panda Chef reacts to the learner's actions using the existing transparent PNG moods. */
+const PANDA_MOODS={
+  wave:{file:'panda-wave.png',alt:'Panda koki melambaikan tangan dan menyapa',anim:'panda-wave'},
+  teaching:{file:'panda-teaching.png',alt:'Panda koki sedang menjelaskan pecahan',anim:'panda-encourage'},
+  think:{file:'panda-thinking.png',alt:'Panda koki sedang berpikir dan memeriksa jawaban',anim:'panda-think'},
+  cheer:{file:'panda-celebrate.png',alt:'Panda koki merayakan keberhasilan',anim:'panda-cheer'},
+  neutral:{file:'panda-neutral.png',alt:'Panda koki siap membantu',anim:'panda-encourage'}
+};
+const PANDA_DEFAULTS={
+  home:['wave','Hai, Koki Hebat! Siap belajar dan bermain hari ini?'],
+  learn:['teaching','Yuk, amati pizza. Pembilang adalah bagian yang kamu ambil!'],
+  cut:['think','Perhatikan garisnya. Semua potongan harus sama besar.'],
+  drag:['teaching','Susun potongan sampai jumlahnya sama dengan pesanan.'],
+  rush:['teaching','Baca pecahan pesanan, lalu pilih jumlah potongan yang tepat!'],
+  map:['wave','Ikuti jalur petualangan. Setiap misi membantumu menjadi koki pecahan!']
+};
+function pandaReact(mood='teaching',line=''){
+  if(mode==='kitchen')return; // Dapur Kreatif already controls its mascot by preparation phase.
+  const section=document.querySelector(`#mode-${mode}`);
+  if(!section)return;
+  const img=mode==='home'?section.querySelector('.hero-mascot'):mode==='map'?section.querySelector('.adventure-mascot img'):section.querySelector('.panel-mascot:not(#kitchenMascot),.rush-mascot');
+  const state=PANDA_MOODS[mood]||PANDA_MOODS.teaching;
+  const moodTargets=mode==='cut'?Array.from(section.querySelectorAll('.cut-mobile-guide img,.cut-panel .panel-mascot')):(img?[img]:[]);
+  moodTargets.forEach(target=>{
+    const src=`assets/mascot/${state.file}`;
+    if(target.getAttribute('src')!==src)target.setAttribute('src',src);
+    target.alt=state.alt;
+    ['panda-wave','panda-think','panda-cheer','panda-encourage'].forEach(c=>target.classList.remove(c));
+    void target.offsetWidth;
+    target.classList.add(state.anim);
+    clearTimeout(target._pandaTimer);
+    target._pandaTimer=setTimeout(()=>target.classList.remove(state.anim),950);
+    target.dataset.pandaMood=mood;
+  });
+  const bubble=section.querySelector('.coach-bubble span:not(#kCoachText),.adventure-speech');
+  const bubbleTargets=mode==='cut'?Array.from(section.querySelectorAll('#cutMobilePandaLine,.cut-panel .coach-bubble span')):(bubble?[bubble]:[]);
+  if(line)bubbleTargets.forEach(target=>{
+    target.textContent=line;
+    target.classList.remove('panda-line-update');void target.offsetWidth;target.classList.add('panda-line-update');
+  });
+}
+function pandaSetDefault(m){const cfg=PANDA_DEFAULTS[m];if(cfg)pandaReact(cfg[0],cfg[1]);}
 function setMode(m){
   if(mode==='cut'&&m!=='cut'&&(C.phase==='cut'||C.phase==='take')){
     C.pausedPhase=C.phase;C.phase='pausedByUser';
@@ -1418,7 +2479,10 @@ function setMode(m){
   if(m==='drag'&&!D.started) dragNew();
   if(m==='kitchen'&&!K.started) kitchenNewOrder();
   if(m==='board') renderBoard();
+  if(m==='map'&&typeof renderAdventureMap==='function') renderAdventureMap();
+  if(m==='report'&&typeof renderParentDashboard==='function') renderParentDashboard();
   if(m==='home'&&typeof renderHome==='function') renderHome();
+  if(m!=='kitchen')pandaSetDefault(m);
   if(m==='cut'&&C.phase==='pausedByUser'){$('#cutOverlay').hidden=false;$('#ovPause').hidden=false;}
   if(m==='rush'&&typeof initRushEngine==='function'){initRushEngine();if(RUSH.paused){$('#rushOverlay').hidden=false;$('#rushStartPanel').hidden=true;$('#rushPausePanel').hidden=false;$('#rushEndPanel').hidden=true;}else if(!RUSH.running&&!RUSH.finished){$('#rushOverlay').hidden=false;$('#rushStartPanel').hidden=false;$('#rushPausePanel').hidden=true;$('#rushEndPanel').hidden=true;}}
 }
@@ -1427,13 +2491,13 @@ document.querySelectorAll('[data-open-mode]').forEach(b=>b.addEventListener('cli
 
 /* ========== BELAJAR ========== */
 const L={n:8,taken:new Set()};
-[2,3,4,5,6,8,10,12].forEach(n=>{const b=document.createElement('button');b.className='chip';b.textContent=n;b.onclick=()=>{L.n=n;L.taken.clear();sfx.pop();renderLearn();};$('#denomBtns').appendChild(b);});
+[2,3,4,5,6,8,10,12].forEach(n=>{const b=document.createElement('button');b.className='chip';b.textContent=n;b.onclick=()=>{L.n=n;L.taken.clear();sfx.pop();renderLearn();pandaReact('teaching',`Pizza sekarang dibagi ${n} bagian sama besar. Coba ambil beberapa potong!`);};$('#denomBtns').appendChild(b);});
 function renderLearn(){
   const svg=$('#learnSvg');svg.innerHTML='';plate(svg);
   const n=L.n,step=360/n;
   for(let i=0;i<n;i++){const t=L.taken.has(i);const mid=(i+.5)*step;const [dx,dy]=t?pt(mid,16):[0,0];
     const g=sliceGroup(svg,i*step,(i+1)*step,{cls:'slice',dx,dy,dim:t||L.taken.size===0?0:.38,stroke:t?'#D93A27':'#8A5523',sw:t?6:4.5});
-    g.onclick=()=>{t?L.taken.delete(i):L.taken.add(i);sfx.pop();renderLearn();};}
+    g.onclick=()=>{t?L.taken.delete(i):L.taken.add(i);sfx.pop();renderLearn();const count=L.taken.size;pandaReact(count===L.n?'cheer':count?'think':'teaching',count===L.n?'Hebat! Semua potong membentuk satu pizza utuh.':count?`Kamu memilih ${count} dari ${L.n} potong. Itu pecahan ${count}/${L.n}.`:'Pilih satu potong pizza untuk mulai mengenal pecahan.');};}
   // bring taken to front
   [...svg.querySelectorAll('g.slice')].forEach(g=>{if(g.querySelector('path[stroke="#D93A27"]'))svg.appendChild(g);});
   document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',+c.textContent===n));
@@ -1448,7 +2512,7 @@ function renderLearn(){
   const visualMap={2:'assets/pizza/pizza-halves.png',3:'assets/pizza/pizza-sixths.png',4:'assets/pizza/pizza-quarters.png',5:'assets/pizza/pizza-sixths.png',6:'assets/pizza/pizza-sixths.png',8:'assets/pizza/pizza-eighths.png',10:'assets/pizza/pizza-eighths.png',12:'assets/pizza/pizza-eighths.png'};
   const visual=$('#learnFractionVisual');if(visual){visual.src=visualMap[n]||'assets/pizza/pizza-whole.png';visual.alt=`Contoh pizza untuk ${n} bagian`;}
 }
-$('#learnReset').onclick=()=>{L.taken.clear();renderLearn();};
+$('#learnReset').onclick=()=>{L.taken.clear();renderLearn();pandaReact('encourage','Ayo coba lagi. Pilih potongan pizza yang ingin kamu ambil!');};
 $('#learnPlay').onclick=()=>setMode('cut');
 renderLearn();
 
@@ -1561,6 +2625,7 @@ function kitchenRenderPizza(){
 }
 function kitchenRender(){
   if(!K.order)return;
+  const kitchenMode=$('#mode-kitchen');if(kitchenMode)kitchenMode.dataset.kPhase=K.phase;
   kitchenRenderPizza();
   const placed=Object.keys(K.placed).length,correct=kitchenCorrectCount(),target=K.order.p;
   $('#kFractionNum').textContent=correct;$('#kFractionDen').textContent=K.order.n;
@@ -1629,6 +2694,7 @@ function kitchenRestart(){if(!K.order)return;K.phase='prepare';K.placed={};$('#k
 function kitchenServe(){
   if(K.phase!=='topping')return;
   const placed=Object.keys(K.placed).length,correct=kitchenCorrectCount();
+  recordLearningAttempt('fractionToppings',placed===K.order.p&&correct===K.order.p,{actual:correct,expected:K.order.p,denominator:K.order.n});
   if(placed!==K.order.p||correct!==K.order.p){
     const msg=correct===K.order.p&&placed===K.order.p?'':`Belum tepat: ${correct}/${K.order.p} bagian memakai topping ${K.order.topping.label}.`;
     $('#kFeedback').textContent=msg||'Periksa kembali topping pada pizza.';
@@ -1659,6 +2725,45 @@ document.querySelectorAll('.k-topper').forEach(b=>{
   b.addEventListener('dragstart',e=>{K.dragged=b.dataset.kTopping;e.dataTransfer?.setData('text/plain',K.dragged);if(e.dataTransfer)e.dataTransfer.effectAllowed='copy';b.classList.add('dragging');});
   b.addEventListener('dragend',()=>{K.dragged=null;b.classList.remove('dragging');});
 });
+
+/* V2.9.2 — place topping selection and feedback beside the pizza on phones. */
+(function setupKitchenMobileWorkspace(){
+  const mq=window.matchMedia('(max-width: 700px)');
+  const dock=$('#kitchenMobileDock');
+  const panel=$('#mode-kitchen .kitchen-panel');
+  const stage=$('#mode-kitchen .kitchen-main');
+  const label=panel?.querySelector('.label-sm');
+  const shelf=$('#kToppingShelf');
+  const hint=panel?.querySelector('.kitchen-drag-hint');
+  const feedback=$('#kFeedback');
+  if(!dock||!panel||!stage||!label||!shelf||!hint||!feedback)return;
+  const nodes=[label,shelf,hint,feedback];
+  const anchors=nodes.map((node,index)=>{
+    const marker=document.createComment('v292-kitchen-home-'+index);
+    node.parentNode.insertBefore(marker,node);
+    return marker;
+  });
+  function sync(){
+    if(mq.matches){
+      nodes.forEach(node=>dock.appendChild(node));
+      dock.classList.add('is-active');
+      stage.classList.add('has-mobile-kitchen-dock');
+      panel.classList.add('mobile-secondary-panel');
+    }else{
+      nodes.forEach((node,index)=>{
+        const marker=anchors[index];
+        if(marker.parentNode)marker.parentNode.insertBefore(node,marker.nextSibling);
+      });
+      dock.classList.remove('is-active');
+      stage.classList.remove('has-mobile-kitchen-dock');
+      panel.classList.remove('mobile-secondary-panel');
+    }
+  }
+  sync();
+  if(mq.addEventListener)mq.addEventListener('change',sync);
+  else if(mq.addListener)mq.addListener(sync);
+})();
+
 
 /* ========== IRIS PIZZA ========== */
 const LEVELS=[[2,1],[4,1],[3,2],[4,3],[6,1],[8,3],[5,2],[6,5],[8,5],[10,7],[12,5]];
@@ -1760,19 +2865,20 @@ function doCut(){
   if(C.phase!=='cut') return;
   let best=-1,bd=999;for(let i=0;i<C.n;i++){if(C.cuts.has(i))continue;const d=angDiff(C.angle,guideAngle(i));if(d<bd){bd=d;best=i;}}
   const T=$('#cutToast');
-  if(bd<=C.tol){C.cuts.add(best);
+  if(bd<=C.tol){recordLearningAttempt('equalParts',true,{actual:Math.round(bd*10)/10,expected:0,denominator:C.n});C.cuts.add(best);
     let pts,label,kind;
     if(bd<=C.tol*.3){pts=100;label='Sempurna! +100';kind='gold';sfx.perfect();}
     else if(bd<=C.tol*.65){pts=60;label='Bagus! +60';kind='good';sfx.cut();}
     else{pts=30;label='Pas! +30';kind='good';sfx.cut();}
     if(C.diff==='chef')pts=Math.round(pts*1.5);else if(C.diff==='santai')pts=Math.round(pts*.7);
-    C.score+=pts;$('#cScore').textContent=C.score;toast(T,label.replace(/\d+/,pts),kind);
+    C.score+=pts;$('#cScore').textContent=C.score;toast(T,label.replace(/\d+/,pts),kind);pandaReact(C.cuts.size===C.n?'cheer':'encourage',C.cuts.size===C.n?'Irisan terakhir! Sekarang pilih potongan sesuai pesanan.':'Bagus! Garis potongmu tepat. Lanjutkan dengan hati-hati!');
     if(C.cuts.size===C.n){C.phase='take';$('#step1').className='done';$('#step2').className='cur';$('#cutBtn').disabled=true;
       $('#cutHint').textContent=`Pizza sudah jadi ${C.n} potong. Ketuk ${C.take} potong untuk diambil!`;
       $('#cutExplain').innerHTML=`Sekarang pizza punya <b>${C.n}</b> potong sama besar. Pesanan ${fr(C.take,C.n)} artinya ambil <b>${C.take}</b> potong (pembilang) dari <b>${C.n}</b> potong (penyebut).`;}
     progUI();renderCut();
   }else{
-    if(!loseHeart(`Meleset ${Math.round(bd)}°`)){renderCut();
+    recordLearningAttempt('equalParts',false,{actual:Math.round(bd*10)/10,expected:0,denominator:C.n});
+    if(!loseHeart(`Meleset ${Math.round(bd)}°`)){pandaReact('think','Tidak apa-apa, Koki. Coba arahkan pisau tepat ke garis panduan.');renderCut();
       if(burnLv()===1)$('#cutExplain').innerHTML='Aduh, pinggiran pizza mulai gosong! Irisan yang meleset membuat potongan tidak sama besar.';
       if(burnLv()===2)$('#cutExplain').innerHTML='Pizzanya makin gosong dan berasap! Tinggal satu nyawa, iris dengan hati-hati.';}
   }
@@ -1796,13 +2902,14 @@ $('#cutSvg').addEventListener('pointerdown',()=>{if(C.phase==='cut')doCut();});
 document.addEventListener('keydown',e=>{if(mode==='cut'&&(e.code==='Space'||e.code==='Enter')&&C.phase==='cut'&&document.activeElement.tagName!=='INPUT'){e.preventDefault();doCut();}});
 $('#serveBtn').onclick=()=>{
   if(C.phase!=='take')return;
+  recordLearningAttempt('fractionSelection',C.sel.size===C.take,{actual:C.sel.size,expected:C.take,denominator:C.n});
   if(C.sel.size===C.take){C.phase='done';const tb=C.timeMax?Math.ceil(C.timeLeft)*5:0;C.score+=50+C.hearts*10+tb;$('#cScore').textContent=C.score;sfx.win();celebrate($('#cutSvg'));if(typeof awardXP==='function')awardXP('cut',30+C.hearts*5,{perfect:C.hearts===3,score:C.score});
-    toast($('#cutToast'),tb?`Benar! +${tb} bonus waktu`:'Pesanan benar!','good');
+    toast($('#cutToast'),tb?`Benar! +${tb} bonus waktu`:'Pesanan benar!','good');pandaReact('cheer',`Pesanan tepat! Kamu mengambil ${C.take} dari ${C.n} potong.`);
     $('#step2').className='done';$('#serveBtn').hidden=true;$('#nextBtn').hidden=false;$('#pauseBtn').hidden=true;
     const g=gcd(C.take,C.n);const sisa=C.n-C.take;
     $('#cutExplain').innerHTML=`Hebat! Kamu menyajikan ${fr(C.take,C.n)} pizza: <b>${C.take}</b> dari <b>${C.n}</b> potong sama besar. Sisanya ${fr(sisa,C.n)}, karena ${fr(C.take,C.n)} + ${fr(sisa,C.n)} = ${fr(C.n,C.n)} = 1 pizza utuh.`+(g>1?` Pecahan ini juga senilai dengan ${fr(C.take/g,C.n/g)}.`:'');
     renderCut();
-  }else{const d=C.take-C.sel.size;sfx.miss();shake($('#cutSvg'));
+  }else{const d=C.take-C.sel.size;sfx.miss();pandaReact('think',`Belum pas. Pesanan butuh ${C.take} potong, kamu memilih ${C.sel.size}.`);shake($('#cutSvg'));
     $('#cutExplain').innerHTML=`Belum pas. Pesanan ${fr(C.take,C.n)} butuh <b>${C.take}</b> potong, kamu mengambil <b>${C.sel.size}</b>. ${d>0?`Tambah ${d} potong lagi.`:`Kembalikan ${-d} potong.`}`;}
 };
 $('#nextBtn').onclick=()=>{C.level++;cutSetup();};
@@ -1858,7 +2965,11 @@ function wedgeSvg(d){const s=document.createElementNS(NS,'svg');s.setAttribute('
 function buildTray(){const t=$('#tray');t.innerHTML='';
   D.allowed.forEach(d=>{const b=document.createElement('div');b.className='src';b.appendChild(wedgeSvg(d));
     b.insertAdjacentHTML('beforeend',`<div class="fr">1/${d}</div><div class="nm">${NAMES[d]}</div>`);
-    b.addEventListener('pointerdown',e=>startDrag(e,d,b));t.appendChild(b);});}
+    b.setAttribute('role','button');b.setAttribute('tabindex','0');b.setAttribute('aria-label',`Tambahkan potongan satu per ${d}`);
+    b.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&window.matchMedia('(max-width: 700px)').matches)return;startDrag(e,d,b);});
+    b.addEventListener('click',e=>{if(window.matchMedia('(max-width: 700px)').matches&&e.detail!==0){if(!D.solved)addPiece(d);}});
+    b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();addPiece(d);}});
+    t.appendChild(b);});}
 function startDrag(e,d,src){
   if(D.solved)return;e.preventDefault();
   const ghost=document.createElement('div');ghost.className='ghostPiece';ghost.appendChild(wedgeSvg(d));document.body.appendChild(ghost);
@@ -1888,9 +2999,10 @@ function renderPlate(){
 }
 $('#clearBtn').onclick=()=>{if(D.solved)return;D.pieces=[];renderPlate();};
 $('#checkBtn').onclick=()=>{
-  if(!D.pieces.length){toast($('#dragToast'),'Piring kosong','bad');return;}
+  if(!D.pieces.length){toast($('#dragToast'),'Piring kosong','bad');pandaReact('encourage','Piring masih kosong. Tambahkan potongan pizza terlebih dahulu!');return;}
   const s=sum24(),t=24*D.p/D.q;
-  if(s===t){D.solved=true;D.score+=100+(D.pieces.length<=3?20:0);$('#dScore').textContent=D.score;sfx.win();celebrate($('#plateSvg'));if(typeof awardXP==='function')awardXP('drag',25+(D.pieces.length<=3?10:0),{score:D.score});toast($('#dragToast'),'Pesanan pas!','good');
+  recordLearningAttempt('equivalentFractions',s===t,{actual:s/24,expected:D.p/D.q,denominator:D.q});
+  if(s===t){D.solved=true;D.score+=100+(D.pieces.length<=3?20:0);$('#dScore').textContent=D.score;sfx.win();celebrate($('#plateSvg'));if(typeof awardXP==='function')awardXP('drag',25+(D.pieces.length<=3?10:0),{score:D.score});toast($('#dragToast'),'Pesanan pas!','good');pandaReact('cheer','Pesanan cocok! Kamu berhasil menyusun pecahan yang senilai.');
     $('#checkBtn').hidden=true;$('#clearBtn').hidden=true;$('#dNextBtn').hidden=false;
     const lcd=D.pieces.reduce((acc,d)=>lcm(acc,d),1);const same=D.pieces.every(d=>d===D.pieces[0]);
     let ex=`Mantap! ${D.pieces.map(d=>'1/'+d).join(' + ')} = ${fr(D.p,D.q)}.`;
@@ -1902,10 +3014,49 @@ $('#checkBtn').onclick=()=>{
       ex+=` Samakan penyebut menggunakan KPK ${lcd}: ${converted} = ${numerator}/${lcd}.`;
     }
     $('#dragExplain').innerHTML=ex;renderPlate();
-  }else{sfx.miss();shake($('#plateSvg'));const [dn,dm]=simp(Math.abs(t-s));
+  }else{sfx.miss();pandaReact('think','Belum cocok. Bandingkan jumlah di piring dengan pecahan pesanan, ya!');shake($('#plateSvg'));const [dn,dm]=simp(Math.abs(t-s));
     $('#dragExplain').innerHTML=s<t?`Masih kurang ${fr(dn,dm)} pizza. Tambahkan potongan lagi!`:`Kelebihan ${fr(dn,dm)} pizza. Ketuk potongan di piring untuk mengambilnya kembali.`;}
 };
 $('#dNextBtn').onclick=()=>{D.round++;dragNew();};
+
+/* V2.9.2 — move the active tray and controls beside the pizza on phones.
+   Comment anchors preserve the original desktop DOM order. */
+(function setupDragMobileWorkspace(){
+  const mq=window.matchMedia('(max-width: 700px)');
+  const dock=$('#dragMobileDock');
+  const stage=$('#mode-drag .stage');
+  const tray=$('#tray');
+  const explain=$('#dragExplain');
+  const actions=$('#mode-drag .drag-panel .actions');
+  const panel=$('#mode-drag .drag-panel');
+  if(!dock||!stage||!tray||!explain||!actions||!panel)return;
+  const nodes=[tray,explain,actions];
+  const anchors=nodes.map(node=>{
+    const marker=document.createComment('v292-home-'+(node.id||'actions'));
+    node.parentNode.insertBefore(marker,node);
+    return marker;
+  });
+  function sync(){
+    if(mq.matches){
+      nodes.forEach(node=>dock.appendChild(node));
+      dock.classList.add('is-active');
+      stage.classList.add('has-mobile-dock');
+      panel.classList.add('mobile-secondary-panel');
+    }else{
+      nodes.forEach((node,index)=>{
+        const marker=anchors[index];
+        if(marker.parentNode)marker.parentNode.insertBefore(node,marker.nextSibling);
+      });
+      dock.classList.remove('is-active');
+      stage.classList.remove('has-mobile-dock');
+      panel.classList.remove('mobile-secondary-panel');
+    }
+  }
+  sync();
+  if(mq.addEventListener)mq.addEventListener('change',sync);
+  else if(mq.addListener)mq.addListener(sync);
+})();
+
 
 /* ========== SIMPAN & PAPAN SKOR ========== */
 let rows=[], sdkReady=false, lastSaved=null, localFallback=false;
@@ -1986,10 +3137,10 @@ const ACHIEVEMENTS=[
 ];
 const todayKey=()=>new Date().toLocaleDateString('en-CA');
 function readProfile(){
-  const base={name:(typeof savedName!=='undefined'?savedName:''),avatar:'👩‍🍳',xp:0,gamesPlayed:0,cutGames:0,dragGames:0,rushGames:0,kitchenGames:0,kitchenOrders:0,kitchenCoins:0,kitchenDifficulty:'normal',achievements:[],daily:{date:todayKey(),count:0,bonusClaimed:false}};
+  const base={name:(typeof savedName!=='undefined'?savedName:''),avatar:'👩‍🍳',xp:0,gamesPlayed:0,cutGames:0,dragGames:0,rushGames:0,kitchenGames:0,kitchenOrders:0,kitchenCoins:0,kitchenDifficulty:'normal',learnExplored:false,achievements:[],analytics:{version:1,totals:{},events:[]},daily:{date:todayKey(),count:0,bonusClaimed:false}};
   try{
     const raw=JSON.parse(localStorage.getItem(PROFILE_KEY)||'{}');
-    const profile={...base,...raw,daily:{...base.daily,...(raw.daily||{})}};
+    const profile={...base,...raw,daily:{...base.daily,...(raw.daily||{})},analytics:{...base.analytics,...(raw.analytics||{}),totals:{...base.analytics.totals,...((raw.analytics&&raw.analytics.totals)||{})},events:Array.isArray(raw.analytics?.events)?raw.analytics.events:[]}};
     // Keep existing V2.2 kitchen progress: completed kitchen games become recipe progress.
     if(raw.kitchenOrders==null)profile.kitchenOrders=Number(raw.kitchenGames)||0;
     if(!Array.isArray(profile.achievements))profile.achievements=[];
@@ -2005,6 +3156,43 @@ let pendingAvatar=player.avatar;
 function playerLevel(xp){let level=1,threshold=120,remaining=xp;while(remaining>=threshold){remaining-=threshold;level++;threshold=120+(level-1)*30;}return {level,into:remaining,needed:threshold};}
 function persistProfile(){try{localStorage.setItem(PROFILE_KEY,JSON.stringify(player));}catch(e){}}
 function unlockAchievement(id){if(player.achievements.includes(id))return;player.achievements.push(id);const item=ACHIEVEMENTS.find(a=>a.id===id);if(item){const target=mode==='cut'?$('#cutToast'):mode==='rush'?$('#rushToast'):mode==='kitchen'?$('#kitchenToast'):$('#dragToast');if(target)toast(target,`Badge terbuka: ${item.name}`,'gold');}persistProfile();}
+
+const LEARNING_CONCEPTS={
+ equalParts:{label:'Membagi menjadi bagian sama besar',icon:'🔪',mode:'cut'},
+ fractionSelection:{label:'Memilih bagian sesuai pecahan',icon:'🍕',mode:'cut'},
+ equivalentFractions:{label:'Menyusun pecahan senilai',icon:'🧩',mode:'drag'},
+ fractionOfSet:{label:'Menentukan bagian dari satu pesanan',icon:'⚡',mode:'rush'},
+ fractionToppings:{label:'Menghubungkan pecahan dengan topping',icon:'👩‍🍳',mode:'kitchen'}
+};
+function recordLearningAttempt(concept,correct,detail={}){
+  if(!LEARNING_CONCEPTS[concept])return;
+  if(!player.analytics||typeof player.analytics!=='object')player.analytics={version:1,totals:{},events:[]};
+  if(!player.analytics.totals||typeof player.analytics.totals!=='object')player.analytics.totals={};
+  if(!Array.isArray(player.analytics.events))player.analytics.events=[];
+  const total=player.analytics.totals[concept]||{attempts:0,correct:0};
+  total.attempts=(Number(total.attempts)||0)+1;
+  if(correct)total.correct=(Number(total.correct)||0)+1;
+  player.analytics.totals[concept]=total;
+  const event={
+    at:new Date().toISOString(),
+    concept,
+    correct:!!correct,
+    mode:LEARNING_CONCEPTS[concept].mode,
+    actual:Number.isFinite(Number(detail.actual))?Number(detail.actual):null,
+    expected:Number.isFinite(Number(detail.expected))?Number(detail.expected):null,
+    denominator:Number.isFinite(Number(detail.denominator))?Number(detail.denominator):null
+  };
+  player.analytics.events.push(event);
+  if(player.analytics.events.length>150)player.analytics.events=player.analytics.events.slice(-150);
+  persistProfile();
+  if(mode==='report'&&typeof renderParentDashboard==='function')renderParentDashboard();
+}
+function learningAccuracy(total){
+  const attempts=Math.max(0,Number(total?.attempts)||0);
+  const correct=Math.max(0,Number(total?.correct)||0);
+  return attempts?Math.round(correct/attempts*100):null;
+}
+
 function awardXP(kind,amount,meta={}){
   if(player.daily.date!==todayKey())player.daily={date:todayKey(),count:0,bonusClaimed:false};
   player.xp+=Math.max(0,Math.round(amount));player.gamesPlayed++;
@@ -2022,6 +3210,7 @@ function awardXP(kind,amount,meta={}){
   if(player.daily.count>=2&&!player.daily.bonusClaimed){player.xp+=30;player.daily.bonusClaimed=true;}
   if(playerLevel(player.xp).level>=5)unlockAchievement('level-five');
   persistProfile();renderHome();
+  if(typeof renderAdventureMap==='function')renderAdventureMap();
 }
 function renderHome(){
   if(!$('#mode-home'))return;
@@ -2069,8 +3258,154 @@ $('#avatarOptions').addEventListener('click',e=>{const b=e.target.closest('[data
 $('#avatarClose').addEventListener('click',()=>$('#avatarModal').hidden=true);
 $('#avatarSave').addEventListener('click',()=>{player.avatar=pendingAvatar;persistProfile();renderHome();$('#avatarModal').hidden=true;});
 $('#avatarModal').addEventListener('click',e=>{if(e.target===$('#avatarModal'))$('#avatarModal').hidden=true;});
+
 if(player.name)rememberName(player.name);
 renderHome();
+
+/* ================= V2.6 — ADVENTURE MAP ================= */
+const ADVENTURE_MISSIONS=[
+ {id:'learn',mode:'learn',title:'Kenali Pecahan',done:()=>!!player.learnExplored,requires:()=>true,tip:'Pilih jumlah bagian, lalu ketuk pizza untuk melihat pembilang dan penyebut.'},
+ {id:'cut',mode:'cut',title:'Iris Pizza Pertama',done:()=>Number(player.cutGames||0)>=1,requires:()=>!!player.learnExplored,tip:'Semua irisan harus sama besar. Perhatikan garis pembagi pizza.'},
+ {id:'drag',mode:'drag',title:'Susun Pesanan',done:()=>Number(player.dragGames||0)>=1,requires:()=>Number(player.cutGames||0)>=1,tip:'Potongan pecahan dapat digabungkan untuk memenuhi pesanan.'},
+ {id:'rush',mode:'rush',title:'Pelayan Kilat',done:()=>Number(player.rushGames||0)>=1,requires:()=>Number(player.dragGames||0)>=1,tip:'Baca pesanan pelanggan sebelum waktu habis.'},
+ {id:'kitchen',mode:'kitchen',title:'Dapur Kreatif',done:()=>Number(player.kitchenOrders||0)>=1,requires:()=>Number(player.rushGames||0)>=1,tip:'Penyebut menunjukkan jumlah seluruh bagian; pembilang menunjukkan bagian bertopping.'},
+ {id:'master',mode:'kitchen',title:'Master Dapur',done:()=>Number(player.kitchenOrders||0)>=3,requires:()=>Number(player.kitchenOrders||0)>=1,tip:'Selesaikan tiga pesanan untuk menuntaskan wilayah Akademi Koki.'}
+];
+function markLearnExplored(){
+  if(player.learnExplored)return;
+  player.learnExplored=true;
+  persistProfile();
+  renderAdventureMap();
+}
+$('#denomBtns').addEventListener('click',e=>{
+  if(e.target.closest('.chip'))markLearnExplored();
+});
+$('#learnSvg').addEventListener('click',e=>{
+  if(e.target.closest('g.slice'))markLearnExplored();
+});
+function renderAdventureMap(){
+  const root=$('#mode-map');if(!root||typeof player==='undefined')return;
+  const completed=ADVENTURE_MISSIONS.filter(m=>m.done()).length;
+  const total=ADVENTURE_MISSIONS.length;
+  const pct=Math.round(completed/total*100);
+  $('#mapProgressLabel').textContent=`${completed} dari ${total} misi selesai`;
+  $('#mapProgressPct').textContent=`${pct}%`;
+  $('#mapProgressFill').style.width=`${pct}%`;
+  $('#mapProgressTrack').setAttribute('aria-valuenow',String(completed));
+
+  const zoneUnlocked={
+    starter:true,
+    city:ADVENTURE_MISSIONS[1].done(),
+    academy:ADVENTURE_MISSIONS[3].done()
+  };
+  const zoneIds={starter:'Starter',city:'City',academy:'Academy'};
+  Object.entries(zoneUnlocked).forEach(([zone,open])=>{
+    const state=$(`#worldState${zoneIds[zone]}`);
+    if(state){state.textContent=open?'TERBUKA':'TERKUNCI';state.classList.toggle('locked',!open);}
+    const card=$(`[data-world="${zone}"]`);
+    if(card)card.classList.toggle('world-locked',!open);
+  });
+
+  ADVENTURE_MISSIONS.forEach(m=>{
+    const btn=$(`[data-mission="${m.id}"]`);
+    const status=$(`#missionStatus${m.id[0].toUpperCase()+m.id.slice(1)}`);
+    if(!btn||!status)return;
+    const done=m.done(),available=!done&&m.requires();
+    btn.classList.toggle('complete',done);
+    btn.classList.toggle('available',available);
+    btn.disabled=!done&&!available;
+    status.textContent=done?'SELESAI':available?'MULAI':'TERKUNCI';
+    btn.setAttribute('aria-label',`${m.title}: ${done?'selesai':available?'siap dimulai':'terkunci'}`);
+  });
+  const next=ADVENTURE_MISSIONS.find(m=>!m.done()&&m.requires());
+  $('#mapNotice').textContent=next?`Misi berikutnya: ${next.title}. Kamu bisa mengulang permainan kapan saja.`:'Luar biasa! Semua misi petualangan selesai. Kamu adalah Master Pizza Pecahan!';
+  $('#mapTip').textContent=next?next.tip:'Hebat! Kamu telah menyelesaikan semua wilayah. Coba ulangi permainan untuk meningkatkan kemampuanmu.';
+}
+document.querySelectorAll('[data-mission]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const mission=ADVENTURE_MISSIONS.find(m=>m.id===btn.dataset.mission);
+    if(!mission)return;
+    if(!mission.done()&&!mission.requires()){
+      $('#mapNotice').textContent=`Selesaikan misi sebelumnya terlebih dahulu untuk membuka ${mission.title}.`;
+      return;
+    }
+    setMode(mission.mode);
+  });
+});
+renderAdventureMap();
+
+/* ================= V2.8 — PARENT & TEACHER DASHBOARD ================= */
+function renderParentDashboard(){
+  const root=$('#mode-report');
+  if(!root||typeof player==='undefined')return;
+  const lv=playerLevel(Number(player.xp)||0);
+  const todayCount=player.daily&&player.daily.date===todayKey()?Number(player.daily.count)||0:0;
+  $('#reportAvatar').textContent=player.avatar||'👩‍🍳';
+  $('#reportPlayerName').textContent=player.name||'Pemain baru';
+  $('#reportGeneratedAt').textContent=`Laporan dibuat ${new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}`;
+  $('#reportLevel').textContent=lv.level;
+  $('#reportXp').textContent=`${Number(player.xp)||0} XP`;
+  $('#reportTotalXp').textContent=(Number(player.xp)||0).toLocaleString('id-ID');
+  $('#reportGames').textContent=(Number(player.gamesPlayed)||0).toLocaleString('id-ID');
+  $('#reportBadges').textContent=(Array.isArray(player.achievements)?player.achievements.length:0).toString();
+  $('#reportOrders').textContent=(Number(player.kitchenOrders)||0).toLocaleString('id-ID');
+
+  const activities=[
+    {icon:'📖',name:'Kenali Pecahan',detail:player.learnExplored?'Materi pengenalan telah dibuka':'Materi pengenalan belum dibuka',count:player.learnExplored?'Dibuka':'Belum'},
+    {icon:'🔪',name:'Iris Pizza',detail:'Jumlah permainan yang diselesaikan',count:Number(player.cutGames)||0},
+    {icon:'🧩',name:'Susun Pesanan',detail:'Jumlah permainan yang diselesaikan',count:Number(player.dragGames)||0},
+    {icon:'⚡',name:'Pizza Rush',detail:'Jumlah permainan yang diselesaikan',count:Number(player.rushGames)||0},
+    {icon:'👩‍🍳',name:'Dapur Kreatif',detail:'Pesanan yang berhasil diselesaikan',count:Number(player.kitchenOrders)||0}
+  ];
+  $('#reportActivityList').innerHTML=activities.map(a=>`<div class="report-activity"><span class="report-activity-icon">${a.icon}</span><span class="report-activity-copy"><b>${a.name}</b><small>${a.detail}</small></span><strong class="report-activity-count">${a.count}</strong></div>`).join('');
+
+  const recommendations=[];
+  if(!player.learnExplored)recommendations.push({icon:'📖',title:'Mulai dari Kenali Pecahan',body:'Ajak anak mengamati pizza utuh dan bagian-bagiannya sebelum menjawab.'});
+  if(!(Number(player.cutGames)||0))recommendations.push({icon:'🔪',title:'Latihan membagi sama besar',body:'Coba Iris Pizza. Minta anak menjelaskan mengapa setiap bagian harus sama besar.'});
+  if(!(Number(player.dragGames)||0))recommendations.push({icon:'🧩',title:'Latihan menyusun pecahan',body:'Gunakan Susun Pesanan untuk membandingkan dan menggabungkan bagian pizza.'});
+  if(!(Number(player.rushGames)||0))recommendations.push({icon:'⚡',title:'Coba Pizza Rush',body:'Gunakan mode ini setelah anak cukup nyaman membaca pecahan pada pesanan.'});
+  if(!(Number(player.kitchenOrders)||0))recommendations.push({icon:'👩‍🍳',title:'Eksplorasi Dapur Kreatif',body:'Ajak anak menghubungkan pembilang dengan bagian bertopping dan penyebut dengan seluruh bagian.'});
+  if(!recommendations.length)recommendations.push({icon:'🌟',title:'Lanjutkan dengan pertanyaan reflektif',body:'Minta anak menerangkan strategi yang digunakan dan membandingkan dua pecahan dengan gambar.'});
+  recommendations.push({icon:'💬',title:'Dampingi dengan pertanyaan terbuka',body:'Tanyakan “Bagaimana kamu tahu?” atau “Apa yang berubah jika jumlah potongan bertambah?”'});
+  $('#reportRecommendations').innerHTML=recommendations.map(r=>`<div class="report-recommendation"><span>${r.icon}</span><div><b>${r.title}</b><p>${r.body}</p></div></div>`).join('');
+
+
+  const analytics=player.analytics&&typeof player.analytics==='object'?player.analytics:{totals:{},events:[]};
+  const totals=analytics.totals||{};
+  const concepts=Object.entries(LEARNING_CONCEPTS).map(([key,meta])=>{
+    const stat=totals[key]||{attempts:0,correct:0};
+    const attempts=Number(stat.attempts)||0,correct=Number(stat.correct)||0;
+    const pct=learningAccuracy(stat);
+    let signal='Belum ada data',signalClass='';
+    if(attempts>0&&attempts<3)signal='Data awal';
+    else if(attempts>=3&&pct<60){signal='Perlu latihan';signalClass='signal-low';}
+    else if(attempts>=3&&pct<80){signal='Latihan lanjut';signalClass='signal-mid';}
+    else if(attempts>=3){signal='Konsisten pada percobaan';signalClass='signal-high';}
+    else if(attempts>0){signal='Data awal';}
+    return {key,...meta,attempts,correct,pct,signal,signalClass};
+  });
+  const totalAttempts=concepts.reduce((sum,c)=>sum+c.attempts,0);
+  const totalCorrect=concepts.reduce((sum,c)=>sum+c.correct,0);
+  $('#analyticsAttempts').textContent=totalAttempts.toLocaleString('id-ID');
+  $('#analyticsCorrect').textContent=totalCorrect.toLocaleString('id-ID');
+  $('#analyticsAccuracy').textContent=totalAttempts?`${Math.round(totalCorrect/totalAttempts*100)}%`:'—';
+  $('#analyticsRows').innerHTML=concepts.map(c=>`<tr><td>${c.icon} ${c.label}</td><td>${c.attempts}</td><td>${c.correct}</td><td><span class="analytics-signal ${c.signalClass}">${c.signal}${c.pct!==null?` · ${c.pct}%`:''}</span></td></tr>`).join('');
+
+  const recent=(Array.isArray(analytics.events)?analytics.events:[]).slice(-8).reverse();
+  $('#analyticsRecentCount').textContent=recent.length?`${recent.length} catatan terbaru ditampilkan`:'Belum ada catatan';
+  const modeNames={cut:'Iris Pizza',drag:'Susun Pesanan',rush:'Pizza Rush',kitchen:'Dapur Kreatif'};
+  const dateFmt=new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+  $('#analyticsRecentList').innerHTML=recent.length?recent.map(e=>{
+    const meta=LEARNING_CONCEPTS[e.concept]||{label:'Latihan pecahan',icon:'📘'};
+    let when='Waktu tidak tersedia';try{when=dateFmt.format(new Date(e.at));}catch(err){}
+    return `<div class="analytics-event"><span class="analytics-event-icon">${meta.icon}</span><span class="analytics-event-copy"><b>${meta.label}</b><small>${modeNames[e.mode]||'Permainan'} · ${when}</small></span><strong class="analytics-event-result ${e.correct?'correct':'incorrect'}">${e.correct?'Benar':'Coba lagi'}</strong></div>`;
+  }).join(''):'<div class="analytics-empty">Belum ada jawaban yang diperiksa. Mainkan salah satu tantangan, lalu tekan tombol periksa atau sajikan untuk mulai mengumpulkan catatan.</div>';
+
+    const earned=Array.isArray(player.achievements)?player.achievements:[];
+  $('#reportBadgeGrid').innerHTML=ACHIEVEMENTS.map(a=>{const yes=earned.includes(a.id);return `<div class="report-badge ${yes?'earned':''}"><span class="report-badge-icon">${a.icon}</span><b>${a.name}</b><small>${yes?'Diperoleh':'Belum diperoleh'}</small></div>`;}).join('');
+  root.dataset.todayActivity=String(todayCount);
+}
+$('#reportPrintBtn').addEventListener('click',()=>window.print());
 
 
 
@@ -2135,6 +3470,7 @@ function rushToggleSlice(index){
   else if(RUSH.selected.size<RUSH.numerator)RUSH.selected.add(index);
   else{toast($('#rushToast'),'Jumlah potongan sudah cukup!','bad');return;}
   rushDrawPizza();rushUpdateHUD();sfx.pop();
+  pandaReact(RUSH.selected.size===RUSH.numerator?'encourage':'think',RUSH.selected.size===RUSH.numerator?'Jumlahnya sudah tepat! Tekan Sajikan Pesanan.':`Kamu memilih ${RUSH.selected.size} dari ${RUSH.numerator} potong yang diminta.`);
 }
 function rushDrawFallback(){
   const svg=$('#rushSvg');if(!svg)return;
@@ -2164,7 +3500,7 @@ function rushStart(){
   initRushEngine();
   if(RUSH.timerId)clearInterval(RUSH.timerId);
   RUSH.timeLeft=RUSH.duration;RUSH.score=0;RUSH.combo=0;RUSH.bestCombo=0;RUSH.hearts=3;RUSH.served=0;
-  RUSH.running=true;RUSH.paused=false;RUSH.finished=false;RUSH.locked=false;RUSH.saved=false;
+  RUSH.running=true;RUSH.paused=false;RUSH.finished=false;RUSH.locked=false;RUSH.saved=false;pandaReact('wave','Ayo, Koki! Baca pesanan dan pilih potongan yang tepat.');
   RUSH.name=(player.name||cleanName($('#homeName').value)||'Koki').slice(0,20);
   if(!player.name){player.name=RUSH.name;persistProfile();}
   rushNewOrder();rushUpdateHUD();rushSetPanel('');$('#rushOverlay').hidden=true;
@@ -2209,9 +3545,10 @@ function rushFinish(reason){
 }
 function rushServe(){
   if(!RUSH.running||RUSH.paused||RUSH.locked)return;
+  recordLearningAttempt('fractionOfSet',RUSH.selected.size===RUSH.numerator,{actual:RUSH.selected.size,expected:RUSH.numerator,denominator:RUSH.denominator});
   if(RUSH.selected.size!==RUSH.numerator){
     RUSH.hearts=Math.max(0,RUSH.hearts-1);RUSH.combo=0;RUSH.score=Math.max(0,RUSH.score-20);
-    RUSH.selected.clear();sfx.miss();toast($('#rushToast'),`Belum tepat! Ambil ${RUSH.numerator} potong.`,'bad');
+    RUSH.selected.clear();sfx.miss();pandaReact('think',`Belum tepat. Pesanan meminta ${RUSH.numerator} potong. Coba lagi!`);toast($('#rushToast'),`Belum tepat! Ambil ${RUSH.numerator} potong.`,'bad');
     rushDrawPizza();rushUpdateHUD();
     if(RUSH.hearts<=0)rushFinish('hearts');
     return;
@@ -2221,7 +3558,7 @@ function rushServe(){
   if(RUSH.combo===5)unlockAchievement('combo-five');
   if(RUSH.served%4===0){RUSH.timeLeft=Math.min(75,RUSH.timeLeft+5);toast($('#rushToast'),'Pesanan beruntun! +5 detik','gold');}
   else toast($('#rushToast'),bonus?`Mantap! +${100+bonus} poin`:'Pesanan benar! +100','good');
-  sfx.win();celebrate($('#rushGame'));
+  sfx.win();pandaReact('cheer','Pesanan berhasil! Kamu melayani pelanggan dengan pecahan yang tepat.');celebrate($('#rushGame'));
   RUSH.locked=true;RUSH.selected.clear();rushUpdateHUD();rushDrawPizza();
   setTimeout(()=>{if(RUSH.running){RUSH.locked=false;rushNewOrder();}},550);
 }
@@ -2242,5 +3579,6 @@ $('#rushSaveBtn').addEventListener('click',async()=>{
 });
 
 </script>
- </body>
+ <!-- Pizza Pecahan V2.9.2: mobile play workspace, nearby tray/toppings and compact touch UX -->
+</body>
 </html>
